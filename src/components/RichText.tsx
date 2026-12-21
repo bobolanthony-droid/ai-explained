@@ -3,7 +3,7 @@ import { openTerm } from '@/features/glossary/sheetStore';
 import { useGlossary } from '@/features/glossary/useGlossary';
 
 /**
- * Renders content text. A [[term]] link becomes a button that opens the
+ * Renders content text. **Key words** are bold. A [[term]] link becomes a button that opens the
  * definition in a bottom sheet, so the reader never loses their place.
  */
 export function RichText({ text }: { text: string }) {
@@ -13,6 +13,10 @@ export function RichText({ text }: { text: string }) {
       {parseRichText(text).map((seg, i) =>
         'text' in seg ? (
           seg.text
+        ) : 'bold' in seg ? (
+          <strong key={i} className="font-extrabold">
+            {seg.bold}
+          </strong>
         ) : (
           <button
             key={i}

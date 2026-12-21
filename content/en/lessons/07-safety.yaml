@@ -7,7 +7,7 @@ opener: "Using AI safely is mostly common sense. You already have good judgement
 
 idea:
   paragraphs:
-    - "Two habits cover most of it. Be careful what you put in. Check what comes out."
+    - "Two habits cover most of it. **Be careful what you put in. Check what comes out.**"
     - "The rest is knowing a few tricks that other people may try."
   simpler: "Do not tell it secrets. Do not believe everything it says."
   analogy: "Treat an AI tool like a postcard. Do not write on it what you would not want others to read. And treat its answers like advice from a stranger, useful but worth checking."
@@ -18,34 +18,34 @@ sections:
     paragraphs:
       - "[[data-privacy|Data privacy]] means keeping personal information safe. Think of names, addresses, health details and pay."
       - "[[confidentiality|Confidentiality]] covers company secrets. Think of client details, prices and plans that are not public."
-      - "If you are not sure, leave it out. Replace details with placeholders like [client] or [amount]."
+      - "**If you are not sure, leave it out**. Replace details with placeholders like [client] or [amount]."
 
   - title: Know your company's rules
     paragraphs:
-      - "Many employers have an AI policy. It says which tools are approved and what you may share."
+      - "Many employers have an AI policy. It says **which tools are approved and what you may share**."
       - "Can you not find one? Ask your manager or IT. This is never a silly question."
 
   - title: Check what comes out
     paragraphs:
-      - "AI can state wrong things with confidence. Check facts, numbers, names and quotes before you rely on them."
+      - "AI can state wrong things with confidence. **Check facts, numbers, names and quotes** before you rely on them."
       - "It can also be unfair, because of [[bias]] in what it learned from. Take extra care with anything about people."
       - "Tools have [[guardrails]], which are built-in limits. They help. They do not replace your judgement."
 
   - title: Who owns the words and pictures?
     paragraphs:
       - "[[copyright|Copyright]] protects what people create. The rules for AI are still being worked out."
-      - "Is it for something public, like an advert or a brochure? Ask before you use AI text or pictures."
+      - "Is it for something public, like an advert or a brochure? **Ask before you use AI text or pictures**."
 
   - title: Tricks to watch for
     paragraphs:
       - "A [[deepfake]] is a fake voice, photo or video that seems real."
-      - "Does a message ask for money or passwords in a hurry? Check another way. Call the person on a number you know."
+      - "Does a message ask for money or passwords in a hurry? Check another way. **Call the person on a number you know**."
       - "[[prompt-injection|Prompt injection]] is hidden text that gives an AI secret orders. It matters most when an AI can read your email or browse the web for you."
-      - "You do not have to spot every trick. Just slow down when something feels odd."
+      - "You do not have to spot every trick. Just **slow down when something feels odd**."
 
   - title: When to stop and ask a person
     paragraphs:
-      - "Stop when the decision affects someone's job, health, money or rights."
+      - "Stop when the decision affects **someone's job, health, money or rights**."
       - "Stop when you cannot check the answer yourself. Stop when something feels wrong."
       - "Asking a colleague is not a failure. It is the job done well."
 

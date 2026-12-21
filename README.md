@@ -78,7 +78,10 @@ dev server reloads. `npm run check` tells you if anything is broken.
 - **Rename a glossary category:** `glossary.categories` in each `ui.json`. Their order is in `content/shared/glossary.yaml`.
 - **Add an exercise:** add its `id` and `lesson` to `content/shared/practice.yaml`, then write it in each
   language's `exercises.yaml` (`title`, `minutes`, `goal`, optional `sampleText`, `starterPrompt`, `good`,
-  `better` with its own `prompt`, and `selfCheck`). The lesson named there links to it from "Try it".
+  `better` with its own `prompt`, and `spot`). The lesson named there links to it from "Try it".
+  `spot` is a made-up AI answer cut into `parts`; mark the wrong ones with `mistake: true` and explain every
+  part in `why`. In `practice.yaml`, `spotPrompt` says which prompt that answer replies to.
+- **Bold key words** in lesson text: write `**words**`. A section can also have `points`, shown as a numbered list.
 - **Prompt Toolkit content** is in `content/<lang>/toolkit/`:
   - `templates.yaml`: `id`, `title`, `use`, `prompt`. Each prompt needs at least one `[placeholder]`.
   - `tips.yaml`: `id`, `title`, `text`, `example`.
@@ -110,6 +113,13 @@ After reviewing French text, run `npm run i18n:stamp`. It records, in
 
 Copy `content/en/` to `content/<code>/`, translate it, set `label` and `name` in its
 `meta.yaml`, run `npm run i18n:stamp`. The switcher picks it up; no code changes.
+
+## Levels, points and ranks
+
+- Each module in `content/shared/path.yaml` is a level. Finishing its lessons opens the next one; "I know this
+  already" opens it early. Exercises, prompts and the glossary are never locked.
+- Points are worked out from saved progress (`POINTS` in `src/store/progressLogic.ts`) and can only go up.
+  Ranks are in `RANKS`, their names in `ui.json`. A test checks that the top rank stays reachable.
 
 ## Quality checks
 

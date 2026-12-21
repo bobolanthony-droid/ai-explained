@@ -8,7 +8,7 @@ opener: "You do not need to know how an engine works to drive a car. But a littl
 idea:
   paragraphs:
     - "Inside a chat assistant is a [[llm|large language model]], or LLM for short. It has read a huge amount of text. From that, it learned which words tend to follow which."
-    - "When you ask it something, it does one thing. It predicts the next word, then the next, then the next."
+    - "When you ask it something, it does one thing. **It predicts the next word**, then the next, then the next."
   simpler: "It is a very strong autocomplete. It guesses the next word, over and over."
   analogy: "Your phone suggests the next word when you type a message. An LLM does the same, but for whole pages. Think of a very well-read intern who can write about almost anything."
   analogyLimit: "Where this stops working: an intern knows when they are unsure. The LLM does not. It writes with the same confidence either way."
@@ -17,26 +17,26 @@ sections:
   - title: Where its knowledge comes from
     paragraphs:
       - "The text it learned from is called [[training-data|training data]]. It includes books, articles and web pages."
-      - "The trained program is called a [[model]]. Training stops on a certain date. After that, the model learns nothing new by itself."
+      - "The trained program is called a [[model]]. Training stops on a certain date. After that, **the model learns nothing new by itself**."
       - "So it may not know last week's news. Some tools can search the web to fill that gap. Many cannot."
 
   - title: It reads in small pieces
     paragraphs:
       - "The model does not see words the way you do. It cuts text into small pieces called [[token|tokens]]. A token is often part of a word."
       - "It can only keep so many tokens in mind at once. That limit is its [[context-window|context window]]."
-      - "In a very long chat, early messages slip out of view. If the assistant seems to forget, start a fresh chat."
+      - "In a very long chat, **early messages slip out of view**. If the assistant seems to forget, start a fresh chat."
 
   - title: Why it sounds sure and can still be wrong
     paragraphs:
-      - "The model is built to write text that sounds right. It is not built to check whether the text is true."
+      - "The model is built to write text that sounds right. **It is not built to check whether the text is true**."
       - "Sometimes it states something false as if it were a fact. This is called a [[hallucination]]."
       - "It is not lying. It has no idea it is wrong. That is why you check anything that matters."
 
   - title: What it is good at, and what it is not
     paragraphs:
-      - "It is good with words. It can draft, summarise, rewrite, explain and suggest ideas."
-      - "It is weaker with exact facts, recent events and sums. It also knows nothing about you or your company unless you tell it."
-      - "A simple rule helps. Use it for a first draft. Do not use it as the final word."
+      - "**It is good with words**. It can draft, summarise, rewrite, explain and suggest ideas."
+      - "**It is weaker with exact facts, recent events and sums**. It also knows nothing about you or your company unless you tell it."
+      - "A simple rule helps. **Use it for a first draft**. Do not use it as the final word."
 
 example:
   title: At work

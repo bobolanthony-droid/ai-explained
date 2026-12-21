@@ -6,9 +6,9 @@ import { BookIcon, ChatIcon, PathIcon, PersonIcon, PracticeIcon } from './icons'
 // `also`: other URLs that belong to this tab (a lesson lives under Learn).
 const TABS: { to: string; key: string; icon: ReactNode; end?: boolean; also?: RegExp }[] = [
   { to: '/', key: 'learn', icon: <PathIcon />, end: true, also: /^\/(learn|welcome)/ },
-  { to: '/glossary', key: 'glossary', icon: <BookIcon /> },
-  { to: '/prompts', key: 'prompts', icon: <ChatIcon /> },
   { to: '/practice', key: 'practice', icon: <PracticeIcon /> },
+  { to: '/prompts', key: 'prompts', icon: <ChatIcon /> },
+  { to: '/glossary', key: 'glossary', icon: <BookIcon /> },
   { to: '/me', key: 'me', icon: <PersonIcon /> },
 ];
 

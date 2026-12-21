@@ -9,9 +9,9 @@
     "skip": "Skip to content",
     "home": "{{name}}, home",
     "learn": "Learn",
-    "glossary": "Glossary",
-    "prompts": "Prompts",
     "practice": "Practice",
+    "prompts": "Prompts",
+    "glossary": "Glossary",
     "me": "Me",
     "back": "Back"
   },
@@ -80,7 +80,16 @@
     "finishedBody": "Come back to any lesson, any time.",
     "doneCount": "{{done}} of {{total}} lessons done",
     "statusDone": "Done",
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "level": "Level {{n}}",
+    "levelLocked": "Finish level {{n}} to open this one.",
+    "levelSkip": "I know this already. Open level {{n}}",
+    "lockedTitle": "This lesson is in level {{n}}",
+    "lockedBody": "Levels open one at a time, so you can take things in order. Finish level {{n}} first.",
+    "lockedBack": "Back to my journey",
+    "remaining_one": "{{count}} lesson left",
+    "remaining_other": "{{count}} lessons left",
+    "remainingNext": "Next: {{title}}"
   },
   "lesson": {
     "idea": "The idea",
@@ -88,16 +97,48 @@
     "takeaways": "Key takeaways",
     "words": "Words in this lesson",
     "quickCheck": "Quick check",
-    "quickCheckIntro": "No score. Just a way to see what stuck. Pick again as often as you like.",
+    "quickCheckIntro": "Each right answer earns points. Pick again as often as you like. You never lose any.",
     "correctTag": "Yes, that's it",
     "retryTag": "Not quite",
     "notes": "Your notes",
     "notesHint": "Write anything you want to remember. Notes stay on this device.",
     "notesPlaceholder": "One thing I want to try...",
-    "doneNext": "Done. Next lesson",
-    "doneBack": "Done. Back to my journey",
-    "nextIs": "Next: {{title}}",
-    "exercise": "Practise: {{title}}"
+    "exercise": "Practise: {{title}}",
+    "finish": "Finish the lesson"
+  },
+  "celebrate": {
+    "title": "Lesson {{n}} finished",
+    "heading": "Well done!",
+    "earned": "In this lesson:",
+    "newRank": "New rank: {{rank}}",
+    "opened": "Level {{n}} is open",
+    "nextStep": "Next step",
+    "practise": "Put it into practice",
+    "journey": "Back to my journey"
+  },
+  "points": {
+    "count_one": "{{count}} point",
+    "count_other": "{{count}} points",
+    "plus_one": "+{{count}} point",
+    "plus_other": "+{{count}} points",
+    "rank": "Your rank",
+    "toNext_one": "{{count}} point to the next rank, {{rank}}",
+    "toNext_other": "{{count}} points to the next rank, {{rank}}",
+    "top": "You have reached the top rank.",
+    "ranks": {
+      "curious": "Curious",
+      "exploring": "Exploring",
+      "at-ease": "At ease",
+      "confident": "Confident",
+      "guide": "Guide"
+    },
+    "howTitle": "How points work",
+    "how": [
+      "A finished lesson: {{lesson}} points.",
+      "A right answer or a mistake you spot: {{first}} points. After a wrong try, {{retry}} points.",
+      "A finished exercise: {{exercise}} points.",
+      "You never lose points, and nobody else sees them."
+    ]
   },
   "bookmark": {
     "save": "Save for later",
@@ -234,8 +275,8 @@
   },
   "practice": {
     "title": "Practice",
-    "intro": "Try these in an AI tool you already have. A tool approved by your employer is best.",
-    "tried": "Tried",
+    "intro": "Try these in an AI tool you already have. A tool approved by your employer is best. No tool to hand? Go straight to “Spot the mistakes”.",
+    "tried": "Done",
     "safetyTitle": "Before you paste anything",
     "safetyBody": "Use made-up or non-sensitive text only. Follow your employer's AI policy. Each exercise gives you sample text, so you never need real work data.",
     "sample": "Copy the sample text",
@@ -244,10 +285,15 @@
     "starterHint": "Paste it into your AI tool and read the answer.",
     "better": "Make it better",
     "good": "What good looks like",
-    "selfCheck": "Check the answer",
-    "selfCheckHint": "Tick each check once you have done it.",
-    "markTried": "I tried this",
-    "triedDone": "You tried this one. Nice work."
+    "spot": "Spot the mistakes",
+    "spotSource": "See the request again",
+    "spotFound": "{{found}} of {{total}} mistakes found",
+    "spotRight": "Well spotted",
+    "spotWrong": "No mistake here",
+    "spotDone": "You found every mistake",
+    "spotDoneBody": "Now do the same with your own answer. Check each line before you use it.",
+    "nextExercise": "Next exercise: {{title}}",
+    "allExercises": "Back to the exercises"
   },
   "tools": {
     "title": "Examples of each kind",
@@ -292,7 +338,7 @@
     "motion": "Reduce motion",
     "motionHint": "Turns off animations. Your device setting is always respected too.",
     "data": "Your data",
-    "dataHint": "Everything you save stays on this device.",
+    "dataHint": "Everything you save stays on this device. Changing phone? Export your data here, then import it on the new one.",
     "export": "Export my data",
     "reset": "Reset my data",
     "resetTitle": "Reset everything?",
@@ -302,7 +348,12 @@
     "about": "About",
     "version": "Version {{version}}",
     "reviewed": "Content last reviewed: {{date}}",
-    "privacy": "No account. No tracking. No ads."
+    "privacy": "No account. No tracking. No ads.",
+    "import": "Import my data",
+    "importTitle": "Replace what is on this device?",
+    "importBody": "Your progress, notes and saved prompts here will be replaced by those in the file.",
+    "importConfirm": "Yes, import",
+    "importError": "This file could not be read. Choose a file made with “Export my data”. Nothing has changed."
   },
   "update": {
     "available": "A new version is ready.",

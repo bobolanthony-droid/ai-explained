@@ -10,7 +10,7 @@ opener: AI can feel like a train that left without you. It didn't. Most people a
 idea:
   paragraphs:
     - "[[ai|AI]] means computer programs that do things we thought only people could do. They can read, write, or recognise a face."
-    - It is not a robot. It is not a mind. It is software, like the apps you already use.
+    - It is not a robot. It is not a mind. **It is software, like the apps you already use**.
   simpler: AI is a computer program that has learned to do some clever things. It does not think or feel.
   analogy: Think of a calculator. It does sums faster than you, but it does not understand money. AI is like a calculator for words and pictures.
   analogyLimit: "Where this stops working: a calculator is always right. AI is sometimes wrong, and it will not tell you."
@@ -31,12 +31,12 @@ sections:
   - title: You have used AI for years
     paragraphs:
       - Your spam filter is AI. So is the map app that finds a faster road. So are the film ideas a streaming service shows you.
-      - So you are not starting from zero. You have years of practice. You just did not call it AI.
+      - So you are not starting from zero. **You have years of practice**. You just did not call it AI.
 
   - title: So why all the noise now?
     paragraphs:
       - A few years ago, something changed. [[chatbot|Chat assistants]] arrived. You type a question in plain words, and they write an answer.
-      - Before that, you needed experts to use AI. Now anyone who can write a message can try it. That is why everyone is talking about it.
+      - Before that, you needed experts to use AI. Now **anyone who can write a message can try it**. That is why everyone is talking about it.
       - These tools are still young. They change often. Nobody has it all worked out, and that includes the experts.
 
 # 3. A workplace example

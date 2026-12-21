@@ -8,7 +8,7 @@ opener: "C'est la partie la plus récente de l'IA, et celle dont on parle le plu
 idea:
   paragraphs:
     - "Un assistant conversationnel répond. Un [[agent|agent IA]] agit. Vous lui donnez un objectif, et il réalise les étapes."
-    - "Pour agir, il lui faut des outils et des accès. C'est vous qui décidez ce que vous lui accordez."
+    - "Pour agir, il lui faut des outils et des accès. **C'est vous qui décidez** ce que vous lui accordez."
   simpler: "Un chatbot vous dit comment faire. Un agent le fait pour vous, si vous le laissez faire."
   analogy: "Un chatbot, c'est comme demander son chemin. Un agent, c'est comme demander à un chauffeur de vous y conduire."
   analogyLimit: "La limite de cette image : un bon chauffeur connaît les routes et remarque ses erreurs. Un agent peut se tromper de route sans s'en apercevoir. Vous gardez donc un œil sur le trajet."
@@ -27,16 +27,16 @@ sections:
 
   - title: "Les tâches planifiées : un seul réglage"
     paragraphs:
-      - "Certains outils peuvent lancer un travail à heures fixes. C'est une [[automation|tâche planifiée]]."
+      - "Certains outils peuvent **lancer un travail à heures fixes**. C'est une [[automation|tâche planifiée]]."
       - "Par exemple, un résumé de vos e-mails non lus chaque jour à 8 h. Ou la liste des échéances de la semaine, chaque lundi."
       - "C'est aussi une façon tranquille d'organiser vos propres tâches. Demandez chaque semaine la liste de ce qui arrive à échéance."
 
   - title: Commencez petit et gardez la main
     paragraphs:
-      - "Donnez d'abord accès à une seule application. Choisissez-en une qui ne contient rien de sensible."
-      - "Laissez l'agent préparer, pas envoyer. Il rédige l'e-mail. Vous appuyez sur Envoyer."
+      - "Donnez d'abord accès à **une seule application**. Choisissez-en une qui ne contient rien de sensible."
+      - "**Laissez l'agent préparer, pas envoyer**. Il rédige l'e-mail. Vous appuyez sur Envoyer."
       - "On retrouve ici l'[[human-in-the-loop|humain dans la boucle]]. Plus une IA peut agir, plus il compte."
-      - "Renseignez-vous d'abord auprès de votre employeur. Beaucoup d'entreprises encadrent ce à quoi un outil d'IA peut se connecter."
+      - "**Renseignez-vous d'abord auprès de votre employeur**. Beaucoup d'entreprises encadrent ce à quoi un outil d'IA peut se connecter."
 
 example:
   title: Au travail

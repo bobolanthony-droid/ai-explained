@@ -96,6 +96,19 @@
   }
 }
 
+/* A small, one-off "well done" on the end-of-lesson screen. */
+.pop {
+  animation: pop 0.5s ease-out;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+
 /* Motion: off when the device asks for it OR the in-app setting is on. */
 @media (prefers-reduced-motion: reduce) {
   *,

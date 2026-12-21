@@ -8,7 +8,7 @@ opener: "Pas besoin de connaître la mécanique pour conduire une voiture. Mais 
 idea:
   paragraphs:
     - "Au cœur d'un assistant conversationnel, il y a un [[llm|grand modèle de langage]], ou LLM. Il a lu une énorme quantité de textes. Il en a retenu quels mots suivent souvent quels autres."
-    - "Quand vous lui posez une question, il fait une seule chose. Il prédit le mot suivant, puis le suivant, puis le suivant."
+    - "Quand vous lui posez une question, il fait une seule chose. **Il prédit le mot suivant**, puis le suivant, puis le suivant."
   simpler: "C'est une saisie automatique très puissante. Elle devine le mot suivant, encore et encore."
   analogy: "Votre téléphone vous propose le mot suivant quand vous écrivez un message. Un LLM fait pareil, mais sur des pages entières. Imaginez un stagiaire qui a énormément lu et qui peut écrire sur presque tout."
   analogyLimit: "La limite de cette image : un stagiaire sait quand il n'est pas sûr. Le LLM, non. Il écrit avec la même assurance dans les deux cas."
@@ -17,26 +17,26 @@ sections:
   - title: D'où vient ce qu'il sait
     paragraphs:
       - "Les textes à partir desquels il a appris s'appellent les [[training-data|données d'entraînement]]. Ce sont des livres, des articles et des pages web."
-      - "Le programme ainsi entraîné s'appelle un [[model|modèle]]. L'entraînement s'arrête à une certaine date. Ensuite, le modèle n'apprend plus rien tout seul."
+      - "Le programme ainsi entraîné s'appelle un [[model|modèle]]. L'entraînement s'arrête à une certaine date. Ensuite, **le modèle n'apprend plus rien tout seul**."
       - "Il peut donc ignorer l'actualité de la semaine dernière. Certains outils savent chercher sur le web pour combler ce manque. Beaucoup ne le savent pas."
 
   - title: Il lit par petits morceaux
     paragraphs:
       - "Le modèle ne voit pas les mots comme vous. Il découpe le texte en petits morceaux, les [[token|tokens]]. Un token est souvent une partie de mot."
       - "Il ne peut garder en tête qu'un certain nombre de tokens à la fois. Cette limite s'appelle la [[context-window|fenêtre de contexte]]."
-      - "Dans une très longue conversation, les premiers messages sortent de son champ de vision. Si l'assistant semble oublier, ouvrez une nouvelle conversation."
+      - "Dans une très longue conversation, **les premiers messages sortent de son champ de vision**. Si l'assistant semble oublier, ouvrez une nouvelle conversation."
 
   - title: Pourquoi il semble sûr de lui et peut se tromper
     paragraphs:
-      - "Le modèle est conçu pour écrire un texte qui sonne juste. Il n'est pas conçu pour vérifier que ce texte est vrai."
+      - "Le modèle est conçu pour écrire un texte qui sonne juste. **Il n'est pas conçu pour vérifier que ce texte est vrai**."
       - "Il lui arrive d'affirmer une chose fausse comme si c'était un fait. On appelle cela une [[hallucination]]."
       - "Il ne ment pas. Il ne sait pas qu'il se trompe. Voilà pourquoi vous vérifiez tout ce qui compte."
 
   - title: Ce qu'il fait bien, et moins bien
     paragraphs:
-      - "Il est à l'aise avec les mots. Il sait rédiger, résumer, reformuler, expliquer et proposer des idées."
-      - "Il est moins fiable pour les faits précis, l'actualité et les calculs. Il ne sait rien non plus de vous ni de votre entreprise, sauf si vous le lui dites."
-      - "Une règle simple peut vous aider. Servez-vous-en pour un premier jet. Ne lui laissez pas le dernier mot."
+      - "**Il est à l'aise avec les mots**. Il sait rédiger, résumer, reformuler, expliquer et proposer des idées."
+      - "**Il est moins fiable pour les faits précis, l'actualité et les calculs**. Il ne sait rien non plus de vous ni de votre entreprise, sauf si vous le lui dites."
+      - "Une règle simple peut vous aider. **Servez-vous-en pour un premier jet**. Ne lui laissez pas le dernier mot."
 
 example:
   title: Au travail

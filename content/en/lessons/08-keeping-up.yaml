@@ -8,7 +8,7 @@ opener: "New AI tools appear every week. You do not need to follow them all. You
 idea:
   paragraphs:
     - "Most AI tools are built on a few kinds of [[model|models]]. They differ less than the adverts suggest."
-    - "So do not chase the newest one. Pick a tool you are allowed to use, and learn it well."
+    - "So do not chase the newest one. Pick a tool you are allowed to use, and **learn it well**."
   simpler: "You do not need the newest tool. You need one you know how to use."
   analogy: "It is like choosing a kitchen knife. One good knife that you use well beats a drawer full of gadgets."
   analogyLimit: "Where this stops working: a knife stays the same for years. AI tools change every few months. So a short, regular check-in is worth having."
@@ -16,9 +16,9 @@ idea:
 sections:
   - title: Three kinds of tool
     paragraphs:
-      - "Chat assistants. You type, and they answer. This is where most people start."
-      - "AI inside your office apps. It sits in your email, your documents and your spreadsheets."
-      - "Agents. They carry out steps for you, as you saw in Lesson 6."
+      - "**Chat assistants.** You type, and they answer. This is where most people start."
+      - "**AI inside your office apps.** It sits in your email, your documents and your spreadsheets."
+      - "**Agents.** They carry out steps for you, as you saw in Lesson 6."
     # Shows the examples from content/shared/tools.yaml, with the date they were last reviewed.
     widget: tool-examples
 
@@ -30,20 +30,20 @@ sections:
 
   - title: Try a tool in ten minutes
     paragraphs:
-      - "Is it approved at work? If not, stop here."
-      - "Give it one real task from your week, with made-up details. Is the answer useful?"
-      - "Ask it something you know well. Does it get it right? Does it say when it is unsure?"
-      - "Check where your data goes. Look for a privacy page, or ask IT."
+      - "**Is it approved at work?** If not, stop here."
+      - "Give it **one real task from your week**, with made-up details. Is the answer useful?"
+      - "Ask it **something you know well**. Does it get it right? Does it say when it is unsure?"
+      - "Check **where your data goes**. Look for a privacy page, or ask IT."
 
   - title: How to spot hype
     paragraphs:
-      - "Be wary of headlines that say “always”, “never” or “everything will change”."
+      - "**Be wary of headlines** that say “always”, “never” or “everything will change”."
       - "A [[benchmark]] is a test score for models. A high score does not mean it is good at your job."
       - "You may read about [[agi|AGI]], an AI that could do most things a person can. People do not agree on what it means, or when it might come. You can leave that debate to others."
 
   - title: Five minutes a week
     paragraphs:
-      - "Pick one small thing to try each week. It could be a new kind of task, or a tip from the Prompts tab."
+      - "Pick **one small thing to try each week**. It could be a new kind of task, or a tip from the Prompts tab."
       - "Ask one colleague what they use AI for. People share good ideas when asked."
       - "That is enough. You do not need to read the news every day."
 

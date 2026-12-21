@@ -6,7 +6,8 @@
 #   starterPrompt  the first prompt to copy
 #   good           what a good answer looks like
 #   better         a tweak, with a second prompt to copy
-#   selfCheck      short checks to carry out, each starting with a verb
+#   spot           a made-up AI answer with planted mistakes, which the app corrects.
+#                  "mistake: true" marks the wrong parts; "why" is shown after a tap
 
 - id: summarise-email
   title: Summarise a long email
@@ -33,11 +34,30 @@
     text: Now say who the summary is for and what shape you want.
     prompt: |-
       Summarise the same email for someone who was on holiday. Give me a table with two columns: "Date" and "What I need to do".
-  selfCheck:
-    - "Compare every date with the email."
-    - "Look for anything important that is missing."
-    - "Look for anything that was not in the email."
-    - "Decide if you could send it to a colleague as it is."
+  spot:
+    intro: "Another AI summed up the same email. It slipped up three times. Tap the lines that are wrong."
+    parts:
+      - id: move-date
+        text: "The move to Riverside is on Monday 7th."
+        mistake: true
+        why: "The email says Monday 14th. The 7th was the old date. AI often mixes up two dates in the same text."
+      - id: labels
+        text: "Label every crate with your name and your new desk number."
+        why: "This line is right. The email asks for both."
+      - id: parking
+        text: "Parking is limited. There are 20 spaces."
+        why: "This line is right. The number matches the email."
+      - id: lunch
+        text: "Lunch is free for everyone on the first day."
+        mistake: true
+        why: "The email never mentions lunch. The AI made it up. Always look for things that were not in your text."
+      - id: crates
+        text: "Date to remember: the crates arrive on Thursday 10th."
+        why: "This line is right. It matches the email."
+      - id: shutdown
+        text: "Date to remember: shut down your computer by 4pm on Thursday 10th."
+        mistake: true
+        why: "It is Friday 11th. The time is right, but the day is wrong. Half-right lines are the easiest to miss."
 
 - id: better-question
   title: Ask a better question
@@ -53,11 +73,27 @@
     text: Now ask again in the same chat. This time give a role, some context and a format.
     prompt: |-
       You are an office manager who plans friendly team events. We are 12 people. Two are vegetarian and one does not eat gluten. We have one hour and [amount] per person. Suggest three team lunch ideas. Put them in a table with the cost, what to order, and why it suits everyone.
-  selfCheck:
-    - "Compare the two answers. Decide which one is more useful."
-    - "Check that the second answer respects every limit you gave."
-    - "Check that it uses the format you asked for."
-    - "Think of one more detail that would make it better."
+  spot:
+    intro: "Another AI answered the second prompt. Three parts ignore what you asked for. Tap them."
+    parts:
+      - id: people
+        text: "Here are three lunch ideas for your team of 12."
+        why: "This line is fine. It uses the right number of people, and it gives three ideas as asked."
+      - id: tacos
+        text: "Idea 1. A taco bar in the office, with corn tortillas, beans, vegetables and chicken."
+        why: "This idea fits. Corn tortillas contain no gluten, and the beans suit the vegetarians. You would still check with the caterer."
+      - id: ribs
+        text: "Idea 2. One big plate of ribs for everyone to share."
+        mistake: true
+        why: "Two people are vegetarian. They would have nothing to eat. The AI lost sight of one of your limits."
+      - id: far
+        text: "Idea 3. A restaurant across town. Allow two and a half hours."
+        mistake: true
+        why: "You said one hour. An idea can sound nice and still break your rules."
+      - id: format
+        text: "I have written the ideas as a list, not as a table."
+        mistake: true
+        why: "You asked for a table. Just reply, “Put this in a table.” It will fix it."
 
 - id: draft-improve
   title: Draft a message, then improve it
@@ -73,11 +109,30 @@
     text: Now improve it in the same chat. Ask for one change at a time.
     prompt: |-
       Make it shorter and friendlier. Put the new time and the room in the first line.
-  selfCheck:
-    - "Check that the first draft has every fact you gave."
-    - "Look for anything it invented, like a different room or time."
-    - "Check that each change you asked for made it better."
-    - "Decide if you would be happy to send the final version."
+  spot:
+    intro: "Another AI wrote the same message. Three lines do not match what you asked. Tap them."
+    parts:
+      - id: hello
+        text: "Hi team, a quick change for this week."
+        why: "This line is fine. It is short and friendly, and the change is indeed for this week."
+      - id: time
+        text: "Our Thursday meeting moves from 10am to 3pm."
+        mistake: true
+        why: "You said 2pm. One wrong digit, and half the team comes late. Always check times."
+      - id: reason
+        text: "Our usual room is being painted."
+        why: "This line is right. That is the reason you gave."
+      - id: room
+        text: "We will meet in Room 4."
+        why: "This line is right. It is the room you gave."
+      - id: laptop
+        text: "Please bring your laptop and last month's figures."
+        mistake: true
+        why: "You never asked for this. The AI added it because messages like this often say so."
+      - id: always
+        text: "We will keep this new time from now on."
+        mistake: true
+        why: "You said this week only. A small extra line can change the whole message."
 
 - id: fact-check
   title: Fact-check an AI answer
@@ -93,11 +148,27 @@
     text: Now ask it to judge its own answer. Then check one fact yourself.
     prompt: |-
       Look at your last answer again. Which of these facts are you least sure about, and why? Which sources should I check myself?
-  selfCheck:
-    - "Search for one of the sources yourself, outside the chat."
-    - "See if that source really exists."
-    - "See if the source says what the AI claims."
-    - "Read which facts the AI said it was least sure about."
+  spot:
+    intro: "Another AI answered the same prompt. Three facts should make you doubt. Tap them."
+    parts:
+      - id: norway
+        text: "In the Second World War, some people in Norway wore a paperclip as a quiet sign of unity."
+        why: "It sounds odd, but it holds up. History books tell this story. A surprising fact is not always a false one."
+      - id: exact
+        text: "Exactly 4,382,117 paperclips were sold in Paris in 1899. Source: a study."
+        mistake: true
+        why: "The number is far too exact, and “a study” is not a source. Which study? By whom? We made this one up."
+      - id: gem
+        text: "The best-known shape is called the Gem."
+        why: "This one holds up. A quick search confirms it in many places."
+      - id: book
+        text: "Paperclips lost ground to email. Source: “Paperclips in the Internet Age”, a book from 1923."
+        mistake: true
+        why: "There was no internet in 1923, so this book cannot exist. AI can invent a title that looks real."
+      - id: everyone
+        text: "One person alone invented the paperclip. Source: everyone knows this."
+        mistake: true
+        why: "“Everyone knows” is never a source. In fact, several people designed paperclips at around the same time."
 
 - id: reusable-project
   title: Set up reusable instructions
@@ -127,8 +198,24 @@
       Here are this week's notes. Write the update.
 
       [paste the notes here]
-  selfCheck:
-    - "Check that it followed all five rules."
-    - "Check that it started with the most important item."
-    - "Look for anything that was not in the notes."
-    - "Decide if you could reuse these rules next week."
+  spot:
+    intro: "Another AI wrote the update from the same notes. Three lines break your rules. Tap them."
+    parts:
+      - id: client
+        text: "The client visit has moved to **the 21st**."
+        why: "This line is right. The date is correct and in bold, and the big news comes first."
+      - id: timesheets
+        text: "Timesheets are due **Friday at noon**."
+        why: "This line is right. It is short, clear and in your notes."
+      - id: jo
+        text: "Jo is back from leave on **Tuesday**."
+        mistake: true
+        why: "Your notes say Monday. The line follows the style rules, but the fact is wrong."
+      - id: printer
+        text: "The new printer on floor 2 works, and it prints in colour."
+        mistake: true
+        why: "Your notes never mention colour. You had a rule for this. “Never add anything that is not in my notes.”"
+      - id: fridge
+        text: "Kindly be informed that a refrigerator clearance operation is scheduled for **Thursday evening**."
+        mistake: true
+        why: "The fact is right, but the words are stiff. Your first rule asks for plain, friendly words."

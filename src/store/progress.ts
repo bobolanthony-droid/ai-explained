@@ -4,7 +4,7 @@
  */
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { EMPTY_PROGRESS, type Progress, type WelcomeAnswers, toggle } from './progressLogic';
+import { EMPTY_PROGRESS, type Progress, type WelcomeAnswers, answerResult, toggle } from './progressLogic';
 import { STORAGE_PREFIX } from './settings';
 
 export const useProgress = create<Progress>()(
@@ -29,6 +29,16 @@ export function markExerciseTried(exerciseId: string) {
   set((p) =>
     exerciseId in p.exercises ? p : { exercises: { ...p.exercises, [exerciseId]: new Date().toISOString().slice(0, 10) } },
   );
+}
+
+/** Save an answer to a question (see quizKey / spotKey). Points follow from it. */
+export function recordAnswer(key: string, right: boolean) {
+  set((p) => ({ answers: { ...p.answers, [key]: answerResult(p.answers[key], right) } }));
+}
+
+/** Open a level without finishing the one before ("I know this already"). */
+export function unlockLevel(levelId: string) {
+  set((p) => (p.unlocked.includes(levelId) ? p : { unlocked: [...p.unlocked, levelId] }));
 }
 
 export function togglePlanStep(stepId: string) {

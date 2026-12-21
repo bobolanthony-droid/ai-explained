@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { Page } from '@/components/Page';
@@ -6,8 +6,8 @@ import { PromptBox } from '@/components/PromptBox';
 import { CheckIcon } from '@/components/icons';
 import type { LocaleContent } from '@/content/schema';
 import { NotFound } from '@/features/NotFound';
-import { markExerciseTried, useProgress } from '@/store/progress';
 import { SafetyNote } from './SafetyNote';
+import { SpotTheMistakes } from './SpotTheMistakes';
 import { useExercises } from './useExercises';
 
 function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {
@@ -24,15 +24,14 @@ function Step({ number, title, children }: { number: number; title: string; chil
 
 /**
  * One exercise. The app gives the task; the user does it in an AI tool they
- * already have. Every prompt and the sample text have a one-tap copy button.
+ * already have, then trains their eye on a made-up answer that the app corrects.
+ * Every prompt and the sample text have a one-tap copy button.
  */
 export function ExercisePage() {
   const { t } = useTranslation();
   const { id } = useParams();
   const { byId } = useExercises();
   const exercise = id ? byId.get(id) : undefined;
-  const tried = useProgress((s) => (id ? id in s.exercises : false));
-  const [checked, setChecked] = useState<Set<number>>(new Set());
 
   if (!exercise) return <NotFound />;
   // The same exercise in another language, for the "Copy in French/English" buttons.
@@ -74,41 +73,10 @@ export function ExercisePage() {
         </ul>
       </Step>
 
-      <Step number={++step} title={t('practice.selfCheck')}>
-        <p className="text-ink-soft mb-2">{t('practice.selfCheckHint')}</p>
-        <ul className="card divide-line divide-y p-0">
-          {exercise.selfCheck.map((question, i) => (
-            <li key={i}>
-              <label className="flex min-h-14 cursor-pointer items-center gap-3 px-5 py-3 font-semibold">
-                <input
-                  type="checkbox"
-                  className="accent-primary size-6 shrink-0"
-                  checked={checked.has(i)}
-                  onChange={() => {
-                    const next = new Set(checked);
-                    if (!next.delete(i)) next.add(i);
-                    setChecked(next);
-                  }}
-                />
-                {question}
-              </label>
-            </li>
-          ))}
-        </ul>
+      <Step number={++step} title={t('practice.spot')}>
+        {/* key: fresh taps when moving straight on to the next exercise. */}
+        <SpotTheMistakes key={exercise.id} exercise={exercise} />
       </Step>
-
-      <div className="mt-10" role="status">
-        {tried ? (
-          <p className="bg-primary-soft text-primary flex items-center gap-2 rounded-2xl p-4 text-lg font-bold">
-            <CheckIcon />
-            {t('practice.triedDone')}
-          </p>
-        ) : (
-          <button type="button" className="btn btn-primary min-h-14 w-full text-lg" onClick={() => markExerciseTried(exercise.id)}>
-            {t('practice.markTried')}
-          </button>
-        )}
-      </div>
     </Page>
   );
 }

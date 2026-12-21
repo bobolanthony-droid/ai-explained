@@ -2,12 +2,13 @@ import { useTranslation } from 'react-i18next';
 import { Link, Navigate } from 'react-router-dom';
 import { shared } from 'virtual:content-index';
 import { Page } from '@/components/Page';
-import { CheckIcon, ChevronIcon } from '@/components/icons';
+import { CheckIcon, ChevronIcon, LockIcon } from '@/components/icons';
 import { InstallCard } from '@/features/install/InstallCard';
 import { useContent } from '@/i18n';
-import { useProgress } from '@/store/progress';
+import { RankCard } from '@/features/points/RankCard';
+import { unlockLevel, useProgress } from '@/store/progress';
 import { doneCount, journey, resume } from '@/store/progressLogic';
-import { useLessons } from './useLessons';
+import { LEVELS, useLessons, useOpenLevels } from './useLessons';
 
 /** The card at the top: start, continue, or a calm "all done". */
 function ResumeCard() {
@@ -54,6 +55,7 @@ export function LearnPage() {
   const content = useContent();
   const { order, available, byId, numberOf } = useLessons();
   const completed = useProgress((s) => s.completed);
+  const openLevels = useOpenLevels();
   const welcomed = useProgress((s) => s.welcome.done);
 
   // First visit: the optional welcome questions (they can be skipped in one tap).
@@ -70,14 +72,35 @@ export function LearnPage() {
       <InstallCard />
 
       <h2 className="font-display mt-10 text-2xl font-semibold">{t('learn.journey')}</h2>
-      {/* A gentle count, not a score: no percentages, no streaks. */}
       <p className="text-ink-soft mt-1 text-sm">{t('learn.doneCount', { done, total: order.length })}</p>
+      <RankCard className="mt-4" />
 
-      {shared.path.modules.map((m) => {
+      {LEVELS.map((m, level) => {
         const mod = content.path.modules[m.id];
+        if (level >= openLevels) {
+          return (
+            <section key={m.id} aria-labelledby={`module-${m.id}`} className="bg-soft mt-6 rounded-3xl p-5">
+              <h3 id={`module-${m.id}`} className="flex items-start gap-2 text-lg leading-snug font-extrabold">
+                <LockIcon />
+                <span>
+                  <span className="eyebrow text-ink-soft block">{t('learn.level', { n: level + 1 })}</span>
+                  {mod.title}
+                </span>
+              </h3>
+              <p className="text-ink-soft mt-1 text-sm">{t('learn.levelLocked', { n: level })}</p>
+              {/* Only the next level can be opened early: one step at a time. */}
+              {level === openLevels && (
+                <button type="button" onClick={() => unlockLevel(m.id)} className="text-primary min-h-11 text-left font-bold underline">
+                  {t('learn.levelSkip', { n: level + 1 })}
+                </button>
+              )}
+            </section>
+          );
+        }
         return (
           <section key={m.id} aria-labelledby={`module-${m.id}`} className="mt-6">
-            <h3 id={`module-${m.id}`} className="text-primary text-lg font-extrabold">
+            <h3 id={`module-${m.id}`} className="text-primary text-lg leading-snug font-extrabold">
+              <span className="eyebrow text-accent-ink block">{t('learn.level', { n: level + 1 })}</span>
               {mod.title}
             </h3>
             <p className="text-ink-soft text-sm">

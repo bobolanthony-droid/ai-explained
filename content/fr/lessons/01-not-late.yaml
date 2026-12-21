@@ -10,7 +10,7 @@ opener: L'IA peut donner l'impression d'un train parti sans vous. Ce n'est pas l
 idea:
   paragraphs:
     - "L'[[ai|IA]] désigne des programmes informatiques qui font des choses que l'on croyait réservées aux humains. Ils savent lire, écrire ou reconnaître un visage."
-    - Ce n'est pas un robot. Ce n'est pas un cerveau. C'est un logiciel, comme les applications que vous utilisez déjà.
+    - Ce n'est pas un robot. Ce n'est pas un cerveau. **C'est un logiciel, comme les applications que vous utilisez déjà**.
   simpler: L'IA, c'est un programme qui a appris à faire des choses malignes. Elle ne pense pas et ne ressent rien.
   analogy: Pensez à une calculatrice. Elle calcule plus vite que vous, mais elle ne comprend pas l'argent. L'IA, c'est un peu une calculatrice pour les mots et les images.
   analogyLimit: "La limite de cette image : une calculatrice a toujours raison. L'IA se trompe parfois, et elle ne vous prévient pas."
@@ -31,12 +31,12 @@ sections:
   - title: Vous utilisez l'IA depuis des années
     paragraphs:
       - Votre filtre anti-spam, c'est de l'IA. L'appli de navigation qui trouve une route plus rapide aussi. Les films que vous suggère une plateforme de streaming aussi.
-      - Vous ne partez donc pas de zéro. Vous avez des années de pratique. Simplement, vous n'appeliez pas cela de l'IA.
+      - Vous ne partez donc pas de zéro. **Vous avez des années de pratique**. Simplement, vous n'appeliez pas cela de l'IA.
 
   - title: Alors pourquoi tout ce bruit maintenant ?
     paragraphs:
       - Il y a quelques années, quelque chose a changé. Les [[chatbot|assistants conversationnels]] sont arrivés. Vous posez une question avec vos mots, et ils rédigent une réponse.
-      - Avant, il fallait des spécialistes pour utiliser l'IA. Aujourd'hui, toute personne capable d'écrire un message peut essayer. Voilà pourquoi tout le monde en parle.
+      - Avant, il fallait des spécialistes pour utiliser l'IA. Aujourd'hui, **toute personne capable d'écrire un message peut essayer**. Voilà pourquoi tout le monde en parle.
       - Ces outils sont encore jeunes. Ils changent souvent. Personne n'a tout compris, pas même les spécialistes.
 
 # 3. Un exemple au travail

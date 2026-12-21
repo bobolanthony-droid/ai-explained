@@ -16,13 +16,13 @@ idea:
 sections:
   - title: Seven small wins
     paragraphs:
-      - "Summarise. Paste in a long email or report and ask for the main points."
-      - "Draft. Ask for a first version of an email, a note or a plan."
-      - "Rewrite. Make a text shorter, friendlier or simpler."
-      - "Brainstorm. Ask for ten ideas, then keep the two good ones."
-      - "Prepare. Before a meeting, ask what questions might come up."
-      - "Explain. Ask it to explain a hard document in plain words."
-      - "Spreadsheets in words. Describe what you want to work out, and ask for the formula."
+      - "**Summarise.** Paste in a long email or report and ask for the main points."
+      - "**Draft.** Ask for a first version of an email, a note or a plan."
+      - "**Rewrite.** Make a text shorter, friendlier or simpler."
+      - "**Brainstorm.** Ask for ten ideas, then keep the two good ones."
+      - "**Prepare.** Before a meeting, ask what questions might come up."
+      - "**Explain.** Ask it to explain a hard document in plain words."
+      - "**Spreadsheets in words.** Describe what you want to work out, and ask for the formula."
 
   - title: It can look, not just read
     paragraphs:
@@ -32,13 +32,13 @@ sections:
   - title: Answers from your own documents
     paragraphs:
       - "Some work tools can search your company's documents before they answer. This is called [[rag|RAG]]."
-      - "It makes the answers fit your company better. Ask the tool to show which document it used."
+      - "It makes the answers fit your company better. Ask the tool to show **which document it used**."
 
   - title: You stay in charge
     paragraphs:
-      - "Whatever the AI writes, you send. So you own it. Read every word before it leaves your hands."
+      - "Whatever the AI writes, you send. So you own it. **Read every word before it leaves your hands**."
       - "This habit has a name. It is called keeping a [[human-in-the-loop|human in the loop]]. A person checks before anything important happens."
-      - "Check facts, names, dates and numbers. Also watch for [[bias]]. AI can repeat unfair patterns from the text it learned from."
+      - "Check **facts, names, dates and numbers**. Also watch for [[bias]]. AI can repeat unfair patterns from the text it learned from."
 
 example:
   title: At work

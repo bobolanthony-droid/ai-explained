@@ -1,14 +1,20 @@
 # Exercise order on the Practice tab, and the lesson each one goes with
 # (that lesson's "Try it" section links to the exercise).
+# `spotPrompt`: which prompt the made-up answer in "Spot the mistakes" replies to.
 # The wording is in content/<language>/exercises.yaml (same ids).
 exercises:
   - id: summarise-email
     lesson: everyday-wins
+    spotPrompt: starter
   - id: better-question
     lesson: good-prompt
+    spotPrompt: better
   - id: draft-improve
     lesson: everyday-wins
+    spotPrompt: starter
   - id: fact-check
     lesson: how-chatbots-think
+    spotPrompt: starter
   - id: reusable-project
     lesson: workspace
+    spotPrompt: starter

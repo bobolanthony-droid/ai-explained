@@ -8,7 +8,7 @@ opener: "This is the newest part of AI, and it gets a lot of noise. Take your ti
 idea:
   paragraphs:
     - "A chat assistant answers. An [[agent|AI agent]] acts. You give it a goal, and it carries out the steps."
-    - "To act, it needs tools and access. You decide how much of each to give."
+    - "To act, it needs tools and access. **You decide how much of each to give**."
   simpler: "A chatbot tells you how. An agent does it for you, if you let it."
   analogy: "A chatbot is like asking for directions. An agent is like asking a driver to take you there."
   analogyLimit: "Where this stops working: a good driver knows the roads and notices mistakes. An agent can take a wrong turn and not notice. So you watch the road."
@@ -27,16 +27,16 @@ sections:
 
   - title: "Scheduled tasks: set it once"
     paragraphs:
-      - "Some tools can run a job at set times. This is a [[automation|scheduled task]]."
+      - "Some tools can **run a job at set times**. This is a [[automation|scheduled task]]."
       - "One example is a summary of your unread emails at 8am each day. Another is a list of the week's deadlines every Monday."
       - "It is also a calm way to organise your own tasks. Ask for a weekly list of what is due."
 
   - title: Start small and stay in charge
     paragraphs:
-      - "Give access to one app first. Pick one that holds nothing sensitive."
-      - "Let the agent prepare, not send. It drafts the email. You press send."
+      - "Give access to **one app first**. Pick one that holds nothing sensitive."
+      - "**Let the agent prepare, not send**. It drafts the email. You press send."
       - "This is the [[human-in-the-loop|human in the loop]] again. The more an AI can do, the more it matters."
-      - "Check with your employer first. Many companies have rules about what an AI tool may connect to."
+      - "**Check with your employer first**. Many companies have rules about what an AI tool may connect to."
 
 example:
   title: At work

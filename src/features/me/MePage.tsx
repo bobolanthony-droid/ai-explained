@@ -6,6 +6,7 @@ import { Page } from '@/components/Page';
 import { ChevronIcon } from '@/components/icons';
 import { useGlossary } from '@/features/glossary/useGlossary';
 import { useLessons } from '@/features/learn/useLessons';
+import { RankCard } from '@/features/points/RankCard';
 import { useContent } from '@/i18n';
 import { useProgress } from '@/store/progress';
 import { doneCount } from '@/store/progressLogic';
@@ -50,6 +51,8 @@ export function MePage() {
         </p>
         <p className="mt-1 text-sm">{t('me.pace')}</p>
       </section>
+
+      <RankCard explain className="mt-4" />
 
       <Group title={t('me.bookmarks')} empty={t('me.noBookmarks')}>
         {bookmarks.map((b) => (

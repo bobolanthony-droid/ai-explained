@@ -9,9 +9,9 @@
     "skip": "Aller au contenu",
     "home": "{{name}}, accueil",
     "learn": "Apprendre",
-    "glossary": "Glossaire",
-    "prompts": "Prompts",
     "practice": "Pratique",
+    "prompts": "Prompts",
+    "glossary": "Glossaire",
     "me": "Moi",
     "back": "Retour"
   },
@@ -80,7 +80,16 @@
     "finishedBody": "Revenez sur une leçon quand vous voulez.",
     "doneCount": "Leçons terminées : {{done}} sur {{total}}",
     "statusDone": "Terminée",
-    "soon": "Bientôt disponible"
+    "soon": "Bientôt disponible",
+    "level": "Niveau {{n}}",
+    "levelLocked": "Terminez le niveau {{n}} pour ouvrir celui-ci.",
+    "levelSkip": "Je connais déjà. Ouvrir le niveau {{n}}",
+    "lockedTitle": "Cette leçon est au niveau {{n}}",
+    "lockedBody": "Les niveaux s'ouvrent un par un, pour avancer dans l'ordre. Terminez d'abord le niveau {{n}}.",
+    "lockedBack": "Retour à mon parcours",
+    "remaining_one": "Il vous reste {{count}} leçon",
+    "remaining_other": "Il vous reste {{count}} leçons",
+    "remainingNext": "Ensuite : {{title}}"
   },
   "lesson": {
     "idea": "L'idée",
@@ -88,16 +97,48 @@
     "takeaways": "À retenir",
     "words": "Les mots de cette leçon",
     "quickCheck": "Petit point",
-    "quickCheckIntro": "Pas de note. Juste une façon de voir ce que vous avez retenu. Changez de réponse autant que vous voulez.",
+    "quickCheckIntro": "Chaque bonne réponse rapporte des points. Changez de réponse autant que vous voulez. Vous n'en perdez jamais.",
     "correctTag": "Oui, c'est ça",
     "retryTag": "Pas tout à fait",
     "notes": "Vos notes",
     "notesHint": "Écrivez ce que vous voulez retenir. Vos notes restent sur cet appareil.",
     "notesPlaceholder": "Une chose que j'ai envie d'essayer...",
-    "doneNext": "Terminé. Leçon suivante",
-    "doneBack": "Terminé. Retour à mon parcours",
-    "nextIs": "Ensuite : {{title}}",
-    "exercise": "S'exercer : {{title}}"
+    "exercise": "S'exercer : {{title}}",
+    "finish": "Terminer la leçon"
+  },
+  "celebrate": {
+    "title": "Leçon {{n}} terminée",
+    "heading": "Bravo !",
+    "earned": "Dans cette leçon :",
+    "newRank": "Nouveau rang : {{rank}}",
+    "opened": "Le niveau {{n}} est ouvert",
+    "nextStep": "Et maintenant",
+    "practise": "Passez à la pratique",
+    "journey": "Retour à mon parcours"
+  },
+  "points": {
+    "count_one": "{{count}} point",
+    "count_other": "{{count}} points",
+    "plus_one": "+{{count}} point",
+    "plus_other": "+{{count}} points",
+    "rank": "Votre rang",
+    "toNext_one": "Encore {{count}} point avant le rang suivant : {{rank}}",
+    "toNext_other": "Encore {{count}} points avant le rang suivant : {{rank}}",
+    "top": "Vous avez atteint le plus haut rang.",
+    "ranks": {
+      "curious": "Esprit curieux",
+      "exploring": "En exploration",
+      "at-ease": "À l'aise",
+      "confident": "En confiance",
+      "guide": "Guide"
+    },
+    "howTitle": "Comment gagner des points",
+    "how": [
+      "Une leçon terminée : {{lesson}} points.",
+      "Une bonne réponse ou une erreur repérée : {{first}} points. Après un essai raté : {{retry}} points.",
+      "Un exercice terminé : {{exercise}} points.",
+      "Vous ne perdez jamais de points, et personne d'autre ne les voit."
+    ]
   },
   "bookmark": {
     "save": "Garder pour plus tard",
@@ -234,8 +275,8 @@
   },
   "practice": {
     "title": "Pratique",
-    "intro": "Faites ces exercices dans un outil d'IA que vous avez déjà. L'idéal est un outil validé par votre employeur.",
-    "tried": "Essayé",
+    "intro": "Faites ces exercices dans un outil d'IA que vous avez déjà. L'idéal est un outil validé par votre employeur. Pas d'outil sous la main ? Passez directement à « Trouvez les erreurs ».",
+    "tried": "Terminé",
     "safetyTitle": "Avant de coller quoi que ce soit",
     "safetyBody": "Utilisez uniquement du texte inventé ou sans caractère sensible. Suivez les règles de votre employeur sur l'IA. Chaque exercice fournit un texte d'exemple : vous n'avez jamais besoin de vraies données de travail.",
     "sample": "Copiez le texte d'exemple",
@@ -244,10 +285,15 @@
     "starterHint": "Collez-le dans votre outil d'IA et lisez la réponse.",
     "better": "Allez plus loin",
     "good": "À quoi ressemble une bonne réponse",
-    "selfCheck": "Vérifiez la réponse",
-    "selfCheckHint": "Cochez chaque vérification une fois faite.",
-    "markTried": "J'ai essayé",
-    "triedDone": "Vous avez essayé cet exercice. Bravo."
+    "spot": "Trouvez les erreurs",
+    "spotSource": "Revoir la demande",
+    "spotFound": "Erreurs trouvées : {{found}} sur {{total}}",
+    "spotRight": "Bien vu",
+    "spotWrong": "Pas d'erreur ici",
+    "spotDone": "Vous avez trouvé toutes les erreurs",
+    "spotDoneBody": "Faites maintenant de même avec votre propre réponse. Vérifiez chaque ligne avant de vous en servir.",
+    "nextExercise": "Exercice suivant : {{title}}",
+    "allExercises": "Retour aux exercices"
   },
   "tools": {
     "title": "Des exemples de chaque famille",
@@ -292,7 +338,7 @@
     "motion": "Réduire les animations",
     "motionHint": "Désactive les animations. Le réglage de votre appareil est toujours respecté lui aussi.",
     "data": "Vos données",
-    "dataHint": "Tout ce que vous enregistrez reste sur cet appareil.",
+    "dataHint": "Tout ce que vous enregistrez reste sur cet appareil. Vous changez de téléphone ? Exportez vos données ici, puis importez-les sur le nouveau.",
     "export": "Exporter mes données",
     "reset": "Réinitialiser mes données",
     "resetTitle": "Tout réinitialiser ?",
@@ -302,7 +348,12 @@
     "about": "À propos",
     "version": "Version {{version}}",
     "reviewed": "Dernière révision du contenu : {{date}}",
-    "privacy": "Pas de compte. Pas de suivi. Pas de publicité."
+    "privacy": "Pas de compte. Pas de suivi. Pas de publicité.",
+    "import": "Importer mes données",
+    "importTitle": "Remplacer ce qui est sur cet appareil ?",
+    "importBody": "Votre progression, vos notes et vos prompts seront remplacés par ceux du fichier.",
+    "importConfirm": "Oui, importer",
+    "importError": "Ce fichier n'a pas pu être lu. Choisissez un fichier créé avec « Exporter mes données ». Rien n'a changé."
   },
   "update": {
     "available": "Une nouvelle version est prête.",

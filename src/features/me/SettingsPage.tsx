@@ -1,11 +1,11 @@
-import { type ReactNode, useRef } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { shared } from 'virtual:content-index';
 import { Choice } from '@/components/Choice';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Page } from '@/components/Page';
 import { formatDate } from '@/i18n';
-import { downloadExport, resetData } from '@/store/backup';
+import { downloadExport, importAndRestart, parseExport, resetData } from '@/store/backup';
 import { type TextSize, type Theme, useSettings } from '@/store/settings';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -21,6 +21,18 @@ export function SettingsPage() {
   const { t, i18n } = useTranslation();
   const settings = useSettings();
   const dialog = useRef<HTMLDialogElement>(null);
+  const importDialog = useRef<HTMLDialogElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [toImport, setToImport] = useState<Record<string, string> | null>(null);
+  const [importFailed, setImportFailed] = useState(false);
+
+  // Check the chosen file first; nothing is replaced until the user confirms.
+  const readFile = async (file: File) => {
+    const entries = parseExport(await file.text().catch(() => ''));
+    setImportFailed(!entries);
+    setToImport(entries);
+    if (entries) importDialog.current?.showModal();
+  };
 
   const themes: { value: Theme; label: string }[] = [
     { value: 'system', label: t('settings.themeSystem') },
@@ -77,10 +89,28 @@ export function SettingsPage() {
           <button type="button" className="btn btn-quiet" onClick={downloadExport}>
             {t('settings.export')}
           </button>
+          <button type="button" className="btn btn-quiet" onClick={() => fileInput.current?.click()}>
+            {t('settings.import')}
+          </button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".json,application/json"
+            hidden
+            aria-label={t('settings.import')}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = ''; // so the same file can be chosen again
+              if (file) void readFile(file);
+            }}
+          />
           <button type="button" className="btn btn-quiet" onClick={() => dialog.current?.showModal()}>
             {t('settings.reset')}
           </button>
         </div>
+        <p role="alert" className="text-accent-ink font-bold empty:hidden [&:not(:empty)]:mt-3">
+          {importFailed && t('settings.importError')}
+        </p>
       </Section>
 
       <Section title={t('settings.about')}>
@@ -109,6 +139,25 @@ export function SettingsPage() {
           </button>
           <button type="button" className="btn btn-primary" onClick={resetData}>
             {t('settings.resetConfirm')}
+          </button>
+        </div>
+      </dialog>
+
+      <dialog
+        ref={importDialog}
+        aria-labelledby="import-title"
+        className="bg-surface text-ink m-auto w-[min(92vw,26rem)] rounded-3xl p-6"
+      >
+        <h2 id="import-title" className="font-display text-2xl font-semibold">
+          {t('settings.importTitle')}
+        </h2>
+        <p className="mt-2">{t('settings.importBody')}</p>
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
+          <button type="button" className="btn btn-quiet" onClick={() => importDialog.current?.close()}>
+            {t('settings.cancel')}
+          </button>
+          <button type="button" className="btn btn-primary" onClick={() => toImport && importAndRestart(toImport)}>
+            {t('settings.importConfirm')}
           </button>
         </div>
       </dialog>

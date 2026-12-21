@@ -16,13 +16,13 @@ idea:
 sections:
   - title: Sept petits gains
     paragraphs:
-      - "Résumer. Collez un long e-mail ou un rapport et demandez l'essentiel."
-      - "Rédiger. Demandez une première version d'un e-mail, d'une note ou d'un plan."
-      - "Reformuler. Rendez un texte plus court, plus chaleureux ou plus simple."
-      - "Chercher des idées. Demandez-en dix, puis gardez les deux bonnes."
-      - "Préparer. Avant une réunion, demandez quelles questions pourraient vous être posées."
-      - "Expliquer. Demandez-lui d'expliquer un document difficile avec des mots simples."
-      - "Le tableur en toutes lettres. Décrivez le calcul que vous voulez, et demandez la formule."
+      - "**Résumer.** Collez un long e-mail ou un rapport et demandez l'essentiel."
+      - "**Rédiger.** Demandez une première version d'un e-mail, d'une note ou d'un plan."
+      - "**Reformuler.** Rendez un texte plus court, plus chaleureux ou plus simple."
+      - "**Chercher des idées.** Demandez-en dix, puis gardez les deux bonnes."
+      - "**Préparer.** Avant une réunion, demandez quelles questions pourraient vous être posées."
+      - "**Expliquer.** Demandez-lui d'expliquer un document difficile avec des mots simples."
+      - "**Le tableur en toutes lettres.** Décrivez le calcul que vous voulez, et demandez la formule."
 
   - title: Elle sait regarder, pas seulement lire
     paragraphs:
@@ -32,13 +32,13 @@ sections:
   - title: Des réponses tirées de vos propres documents
     paragraphs:
       - "Certains outils professionnels cherchent dans les documents de votre entreprise avant de répondre. On appelle cela le [[rag|RAG]]."
-      - "Les réponses collent mieux à votre entreprise. Demandez à l'outil d'indiquer le document utilisé."
+      - "Les réponses collent mieux à votre entreprise. Demandez à l'outil d'**indiquer le document utilisé**."
 
   - title: Vous gardez la main
     paragraphs:
-      - "Ce que l'IA écrit, c'est vous qui l'envoyez. Vous en êtes donc responsable. Relisez chaque mot avant de le laisser partir."
+      - "Ce que l'IA écrit, c'est vous qui l'envoyez. Vous en êtes donc responsable. **Relisez chaque mot avant de le laisser partir**."
       - "Cette habitude a un nom. On parle de garder un [[human-in-the-loop|humain dans la boucle]]. Une personne vérifie avant toute action importante."
-      - "Vérifiez les faits, les noms, les dates et les chiffres. Attention aussi aux [[bias|biais]]. L'IA peut reproduire des injustices présentes dans les textes qu'elle a lus."
+      - "Vérifiez **les faits, les noms, les dates et les chiffres**. Attention aussi aux [[bias|biais]]. L'IA peut reproduire des injustices présentes dans les textes qu'elle a lus."
 
 example:
   title: Au travail

@@ -38,7 +38,7 @@ function groups(c: LocaleContent): { lessons: Group[]; terms: Group[]; other: Gr
       l.idea.simpler,
       l.idea.analogy,
       l.idea.analogyLimit,
-      ...l.sections.flatMap((s) => s.paragraphs),
+      ...l.sections.flatMap((s) => [...s.paragraphs, ...(s.points ?? [])]),
       ...l.example.paragraphs,
       ...l.tryIt,
       ...l.quickCheck.flatMap((q) => q.options.map((o) => o.reply)),
@@ -59,7 +59,7 @@ function groups(c: LocaleContent): { lessons: Group[]; terms: Group[]; other: Gr
     { name: 'toolkit: tips', blocks: k.tips.flatMap((t) => [t.text, t.example]), paragraphs: k.tips.map((t) => t.text) },
     { name: 'toolkit: gallery notes', blocks: k.gallery.map((g) => g.why), paragraphs: k.gallery.map((g) => g.why) },
     { name: 'toolkit: template notes', blocks: k.templates.map((t) => t.use), paragraphs: [] },
-    { name: 'exercises', blocks: c.exercises.flatMap((e) => [e.goal, ...e.good, e.better.text, ...e.selfCheck]), paragraphs: c.exercises.flatMap((e) => e.good) },
+    { name: 'exercises', blocks: c.exercises.flatMap((e) => [e.goal, ...e.good, e.better.text, e.spot.intro, ...e.spot.parts.map((p) => p.why)]), paragraphs: c.exercises.flatMap((e) => [...e.good, e.spot.intro]) },
   ];
   return { lessons, terms, other };
 }

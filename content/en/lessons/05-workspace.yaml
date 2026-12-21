@@ -7,7 +7,7 @@ opener: "Tired of explaining the same thing in every chat? You can set things up
 
 idea:
   paragraphs:
-    - "Most chat assistants let you save your preferences. You tell them once how you like to work. They apply it every time."
+    - "Most chat assistants let you save your preferences. **You tell them once how you like to work**. They apply it every time."
     - "There are three main ways to do this. They are custom instructions, projects and memory."
   simpler: "Tell the AI your rules once. It keeps them for next time."
   analogy: "Think of a new assistant's first week. You explain how you like things done. After that, you do not repeat yourself."
@@ -17,18 +17,18 @@ sections:
   - title: "Custom instructions: your standing rules"
     paragraphs:
       - "[[custom-instructions|Custom instructions]] are notes that apply to every chat. You write them once, in the tool's settings."
-      - "Good ones are short. “I work in HR. Use plain words. Keep answers brief. Ask me before you assume.”"
+      - "**Good ones are short**. “I work in HR. Use plain words. Keep answers brief. Ask me before you assume.”"
 
   - title: "Projects: one place per topic"
     paragraphs:
       - "A [[project]] is like a folder for one piece of work. It holds the chats, the files and the rules for that topic."
-      - "Make one for anything you do again and again. A monthly report, a client or a newsletter."
+      - "Make one for **anything you do again and again**. A monthly report, a client or a newsletter."
       - "Add an example of a good result. The AI will copy its style."
 
   - title: "Memory: what it keeps about you"
     paragraphs:
       - "Some tools have [[memory]]. They note things about you and use them in later chats."
-      - "This is handy. It also means the tool stores things about you. You can usually read, edit or switch off its memory in the settings."
+      - "This is handy. It also means the tool stores things about you. You can usually **read, edit or switch off its memory** in the settings."
 
   - title: The rules you cannot see
     paragraphs:
@@ -37,8 +37,8 @@ sections:
 
   - title: Keep things tidy
     paragraphs:
-      - "Start a new chat for each new topic. Long, mixed chats confuse the AI."
-      - "Save prompts that work. The My prompts page in this app is one place to keep them."
+      - "**Start a new chat for each new topic**. Long, mixed chats confuse the AI."
+      - "**Save prompts that work**. The My prompts page in this app is one place to keep them."
       - "Review your instructions every few months. Delete what no longer fits."
 
 example:

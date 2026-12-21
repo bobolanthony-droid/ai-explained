@@ -11,6 +11,8 @@ const PAGES = [
   '/',
   '/welcome',
   '/learn/not-late',
+  '/learn/not-late/done',
+  '/learn/good-prompt',
   '/learn/keeping-up',
   '/glossary',
   '/glossary/prompt',
@@ -35,19 +37,19 @@ const PAGES = [
 test.use({ serviceWorkers: 'block' });
 
 /** Start as a returning user (welcome done), with a chosen language, theme and text size. */
-async function prepare(page: import('@playwright/test').Page, locale: string, theme: string, textSize = 'standard') {
+async function prepare(page: import('@playwright/test').Page, locale: string, theme: string, textSize = 'standard', unlocked = ['stay-safe']) {
   await page.addInitScript(
-    ([l, t, s]) => {
+    ([l, t, s, u]) => {
       localStorage.setItem('ai-explained:settings', JSON.stringify({ state: { locale: l, theme: t, textSize: s, reduceMotion: true }, version: 1 }));
       localStorage.setItem(
         'ai-explained:progress',
         JSON.stringify({
-          state: { completed: { 'not-late': '2026-01-01' }, lastLesson: 'not-late', bookmarks: ['term:prompt'], notes: { 'not-late': 'A note' }, exercises: {}, plan: ['week-1'], welcome: { done: true } },
+          state: { completed: { 'not-late': '2026-01-01' }, lastLesson: 'not-late', bookmarks: ['term:prompt'], notes: { 'not-late': 'A note' }, exercises: {}, plan: ['week-1'], unlocked: u, welcome: { done: true } },
           version: 1,
         }),
       );
     },
-    [locale, theme, textSize],
+    [locale, theme, textSize, unlocked] as const,
   );
 }
 
@@ -64,6 +66,26 @@ for (const [locale, theme] of [
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       const summary = results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) e.g. ${v.nodes[0].html.slice(0, 120)}`);
       expect(summary, `violations on ${path}`).toEqual([]);
+    }
+  });
+}
+
+for (const [locale, theme] of [
+  ['en', 'dark'],
+  ['fr', 'light'],
+] as const) {
+  test(`locked levels and a corrected exercise are accessible (${locale}, ${theme})`, async ({ page }) => {
+    await prepare(page, locale, theme, 'standard', []);
+    for (const path of ['/', '/learn/keeping-up', '/practice/summarise-email']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      if (path.startsWith('/practice')) {
+        // Tap every line of the made-up answer, so all the corrections show.
+        const lines = page.locator('main ul li > button');
+        for (let i = 0; i < (await lines.count()); i++) await lines.nth(i).click();
+      }
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`), `violations on ${path}`).toEqual([]);
     }
   });
 }

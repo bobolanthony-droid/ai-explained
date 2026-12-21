@@ -4,11 +4,15 @@
  * Returns a list of human-readable problems; empty means all good.
  */
 import { LESSON_BODY_FIELDS } from './lessons';
-import { PLACEHOLDER, termLinks, wordCount } from './richtext';
+import { PLACEHOLDER, parseRichText, termLinks, wordCount } from './richtext';
 import type { LocaleContent, Shared } from './schema';
 
 /** Glossary definitions must stay one short sentence. */
 export const MAX_DEFINITION_WORDS = 20;
+
+/** Lesson text and exercise parts are drawn by <RichText>; titles and prompts are not. */
+const BOLD_ALLOWED =
+  /^content\.(lessons\.[^.]+\.(opener|idea|example\.paragraphs|sections\.\d+\.(paragraphs|points)|takeaways|tryIt)|exercises\.[^.]+\.spot\.parts\.[^.]+\.text)/;
 
 function duplicates(ids: string[]): string[] {
   return [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
@@ -111,6 +115,14 @@ export function crossCheck(shared: Shared, locale: LocaleContent, code: string):
   for (const e of shared.practice.exercises) {
     if (!inPath.includes(e.lesson)) say(`exercise "${e.id}": unknown lesson "${e.lesson}"`);
   }
+  for (const e of locale.exercises) {
+    for (const id of duplicates(e.spot.parts.map((p) => p.id))) say(`exercise "${e.id}": part "${id}" appears more than once`);
+    const mistakes = e.spot.parts.filter((p) => p.mistake).length;
+    // Something to find, and something right to leave alone.
+    if (mistakes < 2 || e.spot.parts.length - mistakes < 2) {
+      say(`exercise "${e.id}": needs at least 2 mistakes and 2 correct parts (has ${mistakes} of ${e.spot.parts.length})`);
+    }
+  }
 
   // ----- Prompt Toolkit -----
   const { recipe, checklist, gallery, templates, tips } = locale.toolkit;
@@ -138,6 +150,13 @@ export function crossCheck(shared: Shared, locale: LocaleContent, code: string):
   }
   for (const qid of Object.keys(locale.feedback.questions)) {
     if (!shared.feedback.questions.some((q) => q.id === qid)) say(`feedback question "${qid}" is worded but not listed in shared/feedback.yaml`);
+  }
+
+  // ----- **Bold**: always closed, and only where the app renders it -----
+  for (const [path, value] of collectStrings({ ...locale, ui: undefined, meta: undefined }, 'content')) {
+    if (!value.includes('**')) continue;
+    if (!BOLD_ALLOWED.test(path)) say(`${path}: **bold** is not supported here and would show as stars`);
+    else if (parseRichText(value).some((s) => 'text' in s && s.text.includes('**'))) say(`${path}: **bold** is not closed, or has a link inside`);
   }
 
   // ----- Every [[term]] link, anywhere in the content, must resolve -----

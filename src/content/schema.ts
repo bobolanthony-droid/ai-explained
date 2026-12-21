@@ -37,9 +37,9 @@ export const SharedSchema = z.strictObject({
       }),
     ),
   }),
-  /** Exercise order, and the lesson whose "Try it" links to each exercise. */
+  /** Exercise order, the lesson whose "Try it" links to it, and which prompt the "spot" answer replies to. */
   practice: z.strictObject({
-    exercises: z.array(z.strictObject({ id, lesson: id })),
+    exercises: z.array(z.strictObject({ id, lesson: id, spotPrompt: z.enum(['starter', 'better']) })),
   }),
   /** In-app feedback: the questions, and the form service that collects the answers. */
   feedback: z.strictObject({
@@ -93,7 +93,7 @@ const FigureSchema = z.strictObject({
  * The rest is the lesson itself, always in the same order (the lesson template).
  * A lesson with only a header is shown as "being written"; a lesson that is
  * half-filled fails the build (see validate.ts).
- * Text may contain [[term-id|links]] to the glossary.
+ * Text may contain [[term-id|links]] to the glossary and **bold** key words.
  */
 export const LessonSchema = z.strictObject({
   id,
@@ -119,6 +119,8 @@ export const LessonSchema = z.strictObject({
       z.strictObject({
         title: text,
         paragraphs,
+        /** Short key points, shown after the text as a numbered, coloured list. */
+        points: z.array(text).min(2).optional(),
         figure: FigureSchema.optional(),
         /** An interactive block shown after the text (see LessonPage.tsx). */
         widget: z.enum(WIDGETS).optional(),
@@ -127,11 +129,11 @@ export const LessonSchema = z.strictObject({
     .optional(),
   /** 3. A workplace example. */
   example: z.strictObject({ title: text, paragraphs }).optional(),
-  /** 4. Try it: one or more short paragraphs. */
+  /** 6. Try it (last, once the lesson is understood): one or more short paragraphs. */
   tryIt: paragraphs.optional(),
-  /** 5. Exactly three takeaways. */
+  /** 4. Exactly three takeaways. */
   takeaways: z.array(text).length(3).optional(),
-  /** 6. Two or three low-stakes questions. Every option has a kind reply. */
+  /** 5. Two or three low-stakes questions. Every option has a kind reply. */
   quickCheck: z
     .array(
       z.strictObject({
@@ -181,8 +183,14 @@ export const ExerciseSchema = z.strictObject({
   good: z.array(text).min(2),
   /** The "make it better" tweak, with a second prompt to copy. */
   better: z.strictObject({ text, prompt: text }),
-  /** Short checks to carry out on the answer, each starting with a verb. */
-  selfCheck: z.array(text).min(2),
+  /**
+   * "Spot the mistakes": a made-up AI answer, cut into parts, some of them wrong.
+   * The app corrects every tap and explains why. Works without any AI tool.
+   */
+  spot: z.strictObject({
+    intro: text,
+    parts: z.array(z.strictObject({ id, text, mistake: z.literal(true).optional(), why: text })).min(4),
+  }),
 });
 export type Exercise = z.infer<typeof ExerciseSchema>;
 

@@ -33,7 +33,9 @@ test.describe('learning flow', () => {
 
     // Write a note, then finish.
     await page.getByLabel(/Write anything you want to remember/).fill('Check my spam filter');
-    await page.getByRole('button', { name: 'Done. Next lesson' }).click();
+    await page.getByRole('button', { name: 'Finish the lesson' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Well done!');
+    await page.getByRole('link', { name: 'Start the lesson' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('How chatbots');
 
     // Back on the journey: one lesson done, and "continue" points at lesson 2.
@@ -94,8 +96,6 @@ test.describe('learning flow', () => {
     await page.getByRole('link', { name: /Summarise a long email/ }).click();
     await page.getByRole('button', { name: 'Copy in Français' }).nth(1).click();
     expect(await clipboard()).toContain('Résume l’e-mail ci-dessous');
-    await page.getByRole('button', { name: 'I tried this' }).click();
-    await expect(page.getByText('You tried this one.')).toBeVisible();
   });
 });
 

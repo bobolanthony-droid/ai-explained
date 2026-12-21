@@ -4,9 +4,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Choice } from '@/components/Choice';
 import { Page } from '@/components/Page';
 import { InstallCard } from '@/features/install/InstallCard';
-import { useLessons } from '@/features/learn/useLessons';
-import { finishWelcome, useProgress } from '@/store/progress';
-import { PROMPT_LESSON, type WelcomeAnswers, suggestStart } from '@/store/progressLogic';
+import { LEVELS, useLessons } from '@/features/learn/useLessons';
+import { finishWelcome, unlockLevel, useProgress } from '@/store/progress';
+import { PROMPT_LESSON, type WelcomeAnswers, levelOf, suggestStart } from '@/store/progressLogic';
 
 const FEELINGS = ['curious', 'overwhelmed', 'sceptical', 'behind'] as const;
 const USED = ['never', 'once', 'often'] as const;
@@ -90,6 +90,9 @@ export function WelcomePage() {
         className="btn btn-primary mt-6 w-full"
         onClick={() => {
           finishWelcome(answers);
+          // People who already use AI may start at a later level: open it for them.
+          const level = levelOf(LEVELS, suggestStart(answers, order, available));
+          if (level > 0) unlockLevel(LEVELS[level].id);
           setShowResult(true);
           window.scrollTo(0, 0);
         }}

@@ -7,7 +7,7 @@ opener: "Utiliser l'IA sans risque relève surtout du bon sens. Au travail, vous
 
 idea:
   paragraphs:
-    - "Deux habitudes couvrent l'essentiel. Faites attention à ce que vous y mettez. Vérifiez ce qui en sort."
+    - "Deux habitudes couvrent l'essentiel. **Faites attention à ce que vous y mettez. Vérifiez ce qui en sort.**"
     - "Le reste, c'est connaître quelques ruses que d'autres pourraient tenter."
   simpler: "Ne lui confiez pas de secrets. Ne croyez pas tout ce qu'elle dit."
   analogy: "Traitez un outil d'IA comme une carte postale. N'y écrivez rien que vous ne voudriez pas voir lu par d'autres. Et traitez ses réponses comme le conseil d'un inconnu, utile mais à vérifier."
@@ -18,34 +18,34 @@ sections:
     paragraphs:
       - "La [[data-privacy|protection des données]], c'est garder en sécurité les informations personnelles. Pensez aux noms, aux adresses, à la santé et aux salaires."
       - "La [[confidentiality|confidentialité]] concerne les secrets de l'entreprise. Pensez aux données des clients, aux prix et aux projets non publics."
-      - "En cas de doute, n'y mettez rien. Remplacez les détails par des mentions comme [client] ou [montant]."
+      - "**En cas de doute, n'y mettez rien**. Remplacez les détails par des mentions comme [client] ou [montant]."
 
   - title: Connaissez les règles de votre entreprise
     paragraphs:
-      - "Beaucoup d'employeurs ont une charte sur l'IA. Elle indique les outils validés et ce que vous pouvez partager."
+      - "Beaucoup d'employeurs ont une charte sur l'IA. Elle indique **les outils validés et ce que vous pouvez partager**."
       - "Vous ne la trouvez pas ? Demandez à votre responsable ou au service informatique. Cette question n'est jamais déplacée."
 
   - title: Vérifiez ce qui en sort
     paragraphs:
-      - "L'IA peut affirmer des choses fausses avec assurance. Vérifiez les faits, les chiffres, les noms et les citations avant de vous y fier."
+      - "L'IA peut affirmer des choses fausses avec assurance. **Vérifiez les faits, les chiffres, les noms et les citations** avant de vous y fier."
       - "Elle peut aussi être injuste, à cause des [[bias|biais]] de ce qu'elle a appris. Redoublez d'attention pour tout ce qui concerne des personnes."
       - "Les outils ont des [[guardrails|garde-fous]], c'est-à-dire des limites intégrées. Ils aident. Ils ne remplacent pas votre jugement."
 
   - title: À qui appartiennent les mots et les images ?
     paragraphs:
       - "Le [[copyright|droit d'auteur]] protège ce que les gens créent. Pour l'IA, les règles sont encore en discussion."
-      - "C'est pour un usage public, comme une publicité ou une brochure ? Demandez avant d'utiliser un texte ou une image d'IA."
+      - "C'est pour un usage public, comme une publicité ou une brochure ? **Demandez avant d'utiliser un texte ou une image d'IA**."
 
   - title: Les ruses à connaître
     paragraphs:
       - "Un [[deepfake]] est une fausse voix, une fausse photo ou une fausse vidéo qui paraît vraie."
-      - "Un message réclame de l'argent ou un mot de passe en urgence ? Vérifiez autrement. Appelez la personne à un numéro que vous connaissez."
+      - "Un message réclame de l'argent ou un mot de passe en urgence ? Vérifiez autrement. **Appelez la personne à un numéro que vous connaissez**."
       - "L'[[prompt-injection|injection de prompt]] est un texte caché qui donne des ordres secrets à une IA. Elle compte surtout quand une IA lit vos e-mails ou navigue sur le web pour vous."
-      - "Vous n'avez pas à tout repérer. Ralentissez simplement quand quelque chose vous paraît étrange."
+      - "Vous n'avez pas à tout repérer. **Ralentissez simplement quand quelque chose vous paraît étrange**."
 
   - title: Quand s'arrêter et demander à une personne
     paragraphs:
-      - "Arrêtez-vous quand la décision touche à l'emploi, à la santé, à l'argent ou aux droits de quelqu'un."
+      - "Arrêtez-vous quand la décision touche **à l'emploi, à la santé, à l'argent ou aux droits de quelqu'un**."
       - "Arrêtez-vous quand vous ne pouvez pas vérifier la réponse vous-même. Arrêtez-vous quand quelque chose vous semble anormal."
       - "Demander à un collègue n'est pas un échec. C'est bien faire son travail."
 

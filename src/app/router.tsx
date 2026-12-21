@@ -32,6 +32,8 @@ export const router = createBrowserRouter(
       { path: 'welcome', element: <WelcomePage /> },
       { path: 'learn/:id', lazy: () => import('@/features/learn/LessonPage').then((m) => ({ Component: m.LessonPage })) },
 
+      { path: 'learn/:id/done', lazy: () => import('@/features/learn/CelebrationPage').then((m) => ({ Component: m.CelebrationPage })) },
+
       { path: 'glossary', lazy: () => import('@/features/glossary/GlossaryPage').then((m) => ({ Component: m.GlossaryPage })) },
       { path: 'glossary/:id', lazy: () => import('@/features/glossary/TermPage').then((m) => ({ Component: m.TermPage })) },
 

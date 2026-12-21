@@ -27,11 +27,30 @@
     text: Précisez maintenant à qui s'adresse le résumé et la forme que vous voulez.
     prompt: |-
       Résume le même e-mail pour une personne qui était en congé. Présente le résultat dans un tableau à deux colonnes : « Date » et « Ce que je dois faire ».
-  selfCheck:
-    - "Comparez chaque date avec l'e-mail."
-    - "Cherchez s'il manque quelque chose d'important."
-    - "Cherchez ce qui ne figurait pas dans l'e-mail."
-    - "Demandez-vous si vous pourriez l'envoyer tel quel à un collègue."
+  spot:
+    intro: "Une autre IA a résumé le même e-mail. Elle a fait trois erreurs. Touchez les lignes qui sont fausses."
+    parts:
+      - id: move-date
+        text: "Le déménagement aux Quais a lieu le lundi 7."
+        mistake: true
+        why: "L'e-mail dit lundi 14. Le 7 était l'ancienne date. L'IA mélange souvent deux dates d'un même texte."
+      - id: labels
+        text: "Inscrivez sur chaque caisse votre nom et le numéro de votre nouveau bureau."
+        why: "Cette ligne est juste. L'e-mail demande bien les deux."
+      - id: parking
+        text: "Le stationnement est limité. Il y a 20 places."
+        why: "Cette ligne est juste. Le chiffre est bien celui de l'e-mail."
+      - id: lunch
+        text: "Le déjeuner est offert à tous le premier jour."
+        mistake: true
+        why: "L'e-mail ne parle jamais de déjeuner. L'IA l'a inventé. Cherchez toujours ce qui ne figurait pas dans votre texte."
+      - id: crates
+        text: "Date à retenir : les caisses arrivent le jeudi 10."
+        why: "Cette ligne est juste. Elle correspond à l'e-mail."
+      - id: shutdown
+        text: "Date à retenir : éteignez votre poste avant 16 h le jeudi 10."
+        mistake: true
+        why: "C'est le vendredi 11. L'heure est juste, mais pas le jour. Une ligne à moitié juste est la plus facile à manquer."
 
 - id: better-question
   title: Poser une meilleure question
@@ -47,11 +66,27 @@
     text: Reposez la question dans la même conversation. Cette fois, donnez un rôle, du contexte et un format.
     prompt: |-
       Tu es responsable de bureau et tu organises des moments d'équipe conviviaux. Nous sommes 12. Deux personnes sont végétariennes et une ne mange pas de gluten. Nous avons une heure et [montant] par personne. Propose trois idées de déjeuner d'équipe. Présente-les dans un tableau avec le coût, ce qu'il faut commander et pourquoi cela convient à tout le monde.
-  selfCheck:
-    - "Comparez les deux réponses. Voyez laquelle est la plus utile."
-    - "Vérifiez que la deuxième réponse respecte toutes vos contraintes."
-    - "Vérifiez qu'elle est au format demandé."
-    - "Pensez à un détail de plus qui l'améliorerait."
+  spot:
+    intro: "Une autre IA a répondu au deuxième prompt. Trois passages oublient ce que vous aviez demandé. Touchez-les."
+    parts:
+      - id: people
+        text: "Voici trois idées de déjeuner pour votre équipe de 12 personnes."
+        why: "Cette ligne convient. Le nombre de personnes est bon, et il y a trois idées comme demandé."
+      - id: tacos
+        text: "Idée 1. Un bar à tacos au bureau, avec des galettes de maïs, des haricots, des légumes et du poulet."
+        why: "Cette idée convient. Les galettes de maïs sont sans gluten, et les haricots vont aux végétariens. Vérifiez quand même avec le traiteur."
+      - id: ribs
+        text: "Idée 2. Un grand plat de travers de porc à partager entre tous."
+        mistake: true
+        why: "Deux personnes sont végétariennes. Elles n'auraient rien à manger. L'IA a perdu de vue l'une de vos contraintes."
+      - id: far
+        text: "Idée 3. Un restaurant à l'autre bout de la ville. Prévoyez deux heures et demie."
+        mistake: true
+        why: "Vous aviez dit une heure. Une idée peut plaire et ne pas respecter vos règles."
+      - id: format
+        text: "J'ai présenté les idées dans une liste, et non dans un tableau."
+        mistake: true
+        why: "Vous aviez demandé un tableau. Répondez simplement « Mets cela dans un tableau. » Elle corrigera."
 
 - id: draft-improve
   title: Rédiger un message, puis l'améliorer
@@ -67,11 +102,30 @@
     text: Améliorez-le maintenant dans la même conversation. Demandez un changement à la fois.
     prompt: |-
       Rends-le plus court et plus chaleureux. Mets le nouvel horaire et la salle dans la première ligne.
-  selfCheck:
-    - "Vérifiez que le premier jet reprend tous les faits donnés."
-    - "Cherchez ce qu'il aurait inventé, comme une autre salle ou un autre horaire."
-    - "Vérifiez que chaque changement demandé l'a amélioré."
-    - "Demandez-vous si vous seriez à l'aise pour envoyer la version finale."
+  spot:
+    intro: "Une autre IA a écrit le même message. Trois lignes ne correspondent pas à votre demande. Touchez-les."
+    parts:
+      - id: hello
+        text: "Bonjour à tous, un petit changement cette semaine."
+        why: "Cette ligne convient. Elle est courte et chaleureuse, et le changement vaut bien pour cette semaine."
+      - id: time
+        text: "Notre réunion du jeudi passe de 10 h à 15 h."
+        mistake: true
+        why: "Vous aviez dit 14 h. Un seul chiffre faux, et l'équipe arrive en retard. Vérifiez toujours les horaires."
+      - id: reason
+        text: "Notre salle habituelle est en peinture."
+        why: "Cette ligne est juste. C'est bien la raison que vous aviez donnée."
+      - id: room
+        text: "Nous nous retrouverons en salle 4."
+        why: "Cette ligne est juste. C'est bien la salle indiquée."
+      - id: laptop
+        text: "Merci d'apporter votre ordinateur et les chiffres du mois dernier."
+        mistake: true
+        why: "Vous n'aviez rien demandé de tel. L'IA l'a ajouté parce que ce genre de message le dit souvent."
+      - id: always
+        text: "Nous garderons ce nouvel horaire à l'avenir."
+        mistake: true
+        why: "Vous aviez dit cette semaine seulement. Une petite ligne en trop peut changer tout le message."
 
 - id: fact-check
   title: Vérifier une réponse de l'IA
@@ -87,11 +141,27 @@
     text: Demandez-lui maintenant de juger sa propre réponse. Vérifiez ensuite un fait vous-même.
     prompt: |-
       Relis ta dernière réponse. De quels faits es-tu le moins sûr, et pourquoi ? Quelles sources devrais-je vérifier moi-même ?
-  selfCheck:
-    - "Cherchez vous-même l'une des sources, en dehors de la conversation."
-    - "Voyez si cette source existe vraiment."
-    - "Voyez si la source dit bien ce que l'IA affirme."
-    - "Lisez de quels faits l'IA s'est dite la moins sûre."
+  spot:
+    intro: "Une autre IA a répondu au même prompt. Trois faits doivent vous faire douter. Touchez-les."
+    parts:
+      - id: norway
+        text: "Pendant la Seconde Guerre mondiale, des Norvégiens ont porté un trombone comme signe discret d'unité."
+        why: "C'est étonnant, mais vrai. Des livres d'histoire le racontent. Un fait surprenant n'est pas toujours faux."
+      - id: exact
+        text: "Il s'est vendu exactement 4 382 117 trombones à Paris en 1899. Source : une étude."
+        mistake: true
+        why: "Le chiffre est bien trop précis, et « une étude » n'est pas une source. Laquelle ? De qui ? Nous l'avons inventé."
+      - id: gem
+        text: "La forme la plus connue s'appelle le « Gem »."
+        why: "Ce fait tient la route. Une recherche rapide le confirme à plusieurs endroits."
+      - id: book
+        text: "L'e-mail a fait reculer le trombone. Source : « Le trombone à l'ère d'Internet », un livre de 1923."
+        mistake: true
+        why: "Internet n'existait pas en 1923. Ce livre ne peut donc pas exister. L'IA peut inventer un titre qui a l'air vrai."
+      - id: everyone
+        text: "Le trombone a été inventé par une seule personne. Source : tout le monde le sait."
+        mistake: true
+        why: "« Tout le monde le sait » n'est jamais une source. En fait, plusieurs personnes ont conçu des trombones vers la même époque."
 
 - id: reusable-project
   title: Créer des consignes réutilisables
@@ -121,8 +191,24 @@
       Voici les notes de la semaine. Rédige le point d'équipe.
 
       [collez les notes ici]
-  selfCheck:
-    - "Vérifiez qu'il a suivi les cinq règles."
-    - "Vérifiez qu'il a commencé par le sujet le plus important."
-    - "Cherchez ce qui ne figurait pas dans les notes."
-    - "Demandez-vous si vous pourriez réutiliser ces règles la semaine prochaine."
+  spot:
+    intro: "Une autre IA a rédigé le point d'équipe à partir des mêmes notes. Trois lignes ne suivent pas vos règles. Touchez-les."
+    parts:
+      - id: client
+        text: "La visite du client est déplacée au **21**."
+        why: "Cette ligne est juste. La date est bonne et en gras, et la nouvelle importante vient en premier."
+      - id: timesheets
+        text: "Les feuilles de temps sont à rendre **vendredi midi**."
+        why: "Cette ligne est juste. Elle est courte, claire et dans vos notes."
+      - id: jo
+        text: "Jo revient de congé **mardi**."
+        mistake: true
+        why: "Vos notes disent lundi. La ligne suit les règles de style, mais le fait est faux."
+      - id: printer
+        text: "La nouvelle imprimante du 2e étage fonctionne, et elle imprime en couleur."
+        mistake: true
+        why: "Vos notes ne parlent pas de couleur. Vous aviez une règle pour cela. « N'ajoute jamais rien qui ne soit pas dans mes notes. »"
+      - id: fridge
+        text: "Nous vous informons qu'une opération d'évacuation du réfrigérateur est programmée **jeudi soir**."
+        mistake: true
+        why: "Le fait est juste, mais les mots sont raides. Votre première règle demande des mots simples et chaleureux."

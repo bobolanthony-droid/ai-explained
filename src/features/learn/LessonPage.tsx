@@ -5,20 +5,20 @@ import { BookmarkButton } from '@/components/BookmarkButton';
 import { Page } from '@/components/Page';
 import { RichText } from '@/components/RichText';
 import { Simpler } from '@/components/Simpler';
-import { CheckIcon } from '@/components/icons';
+import { CheckIcon, LockIcon } from '@/components/icons';
 import { type FullLesson, isFullLesson } from '@/content/lessons';
 import { NotFound } from '@/features/NotFound';
 import { openTerm } from '@/features/glossary/sheetStore';
 import { useGlossary } from '@/features/glossary/useGlossary';
 import { useExercises } from '@/features/practice/useExercises';
-import { completeLesson, setNote, useProgress, visitLesson } from '@/store/progress';
-import { lessonAfter } from '@/store/progressLogic';
+import { completeLesson, setNote, unlockLevel, useProgress, visitLesson } from '@/store/progress';
+import { levelOf } from '@/store/progressLogic';
 import { Figure } from './Figure';
 import { PlanChecklist } from './PlanChecklist';
 import { QuickCheck } from './QuickCheck';
 import { ReadingBar } from './ReadingBar';
 import { ToolExamples } from './ToolExamples';
-import { useLessons } from './useLessons';
+import { LEVELS, useLessons, useOpenLevels } from './useLessons';
 
 function Paragraphs({ items }: { items: string[] }) {
   return (
@@ -47,11 +47,13 @@ export function LessonPage() {
   const { byId, numberOf } = useLessons();
   const lesson = id ? byId.get(id) : undefined;
   const written = lesson !== undefined && isFullLesson(lesson);
+  const level = id ? levelOf(LEVELS, id) : -1;
+  const locked = level >= useOpenLevels();
 
   // Remember this lesson for "Continue where you left off".
   useEffect(() => {
-    if (written && id) visitLesson(id);
-  }, [written, id]);
+    if (written && !locked && id) visitLesson(id);
+  }, [written, locked, id]);
 
   if (!lesson) return <NotFound />;
   if (!isFullLesson(lesson)) {
@@ -64,6 +66,25 @@ export function LessonPage() {
       </Page>
     );
   }
+  if (locked) {
+    return (
+      <Page title={lesson.title} back="/" kicker={t('learn.lessonNumber', { number: numberOf(lesson.id) })}>
+        <div className="card bg-soft mt-6 border-transparent">
+          <h2 className="flex items-center gap-2 text-lg font-extrabold">
+            <LockIcon />
+            {t('learn.lockedTitle', { n: level + 1 })}
+          </h2>
+          <p className="mt-1 text-lg">{t('learn.lockedBody', { n: level })}</p>
+        </div>
+        <Link to="/" className="btn btn-primary mt-5 w-full">
+          {t('learn.lockedBack')}
+        </Link>
+        <button type="button" className="btn btn-quiet mt-3 w-full" onClick={() => unlockLevel(LEVELS[level].id)}>
+          {t('learn.levelSkip', { n: level + 1 })}
+        </button>
+      </Page>
+    );
+  }
   // key: a fresh quick check and "simpler" toggle for each lesson.
   return <LessonBody key={lesson.id} lesson={lesson} />;
 }
@@ -72,19 +93,17 @@ export function LessonPage() {
 function LessonBody({ lesson }: { lesson: FullLesson }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { order, available, numberOf, byId } = useLessons();
+  const { numberOf } = useLessons();
   const { terms } = useGlossary();
   const done = useProgress((s) => lesson.id in s.completed);
   const note = useProgress((s) => s.notes[lesson.id] ?? '');
 
   const introduced = terms.filter((term) => term.lesson === lesson.id);
   const exercises = useExercises().exercises.filter((ex) => ex.lesson === lesson.id);
-  const nextId = lessonAfter(order, lesson.id);
-  const next = nextId && available.has(nextId) ? byId.get(nextId) : undefined;
 
   const finish = () => {
     completeLesson(lesson.id);
-    navigate(next ? `/learn/${next.id}` : '/');
+    navigate(`/learn/${lesson.id}/done`);
   };
 
   return (
@@ -129,6 +148,23 @@ function LessonBody({ lesson }: { lesson: FullLesson }) {
       {lesson.sections.map((s, i) => (
         <Section key={i} title={s.title}>
           <Paragraphs items={s.paragraphs} />
+          {s.points && (
+            <ol className="bg-accent-soft mt-4 space-y-3 rounded-3xl p-5 text-lg">
+              {s.points.map((point, n) => (
+                <li key={n} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="bg-surface text-accent-ink flex size-8 shrink-0 items-center justify-center rounded-full font-extrabold"
+                  >
+                    {n + 1}
+                  </span>
+                  <span>
+                    <RichText text={point} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
           {s.figure && <Figure figure={s.figure} />}
           {s.widget === 'tool-examples' && <ToolExamples />}
           {s.widget === 'thirty-day-plan' && <PlanChecklist />}
@@ -142,23 +178,7 @@ function LessonBody({ lesson }: { lesson: FullLesson }) {
         </div>
       </Section>
 
-      {/* 4. Try it */}
-      <Section title={t('lesson.tryIt')}>
-        <div className="bg-accent-soft mt-3 space-y-3 rounded-3xl p-5 text-lg">
-          {lesson.tryIt.map((p, i) => (
-            <p key={i}>
-              <RichText text={p} />
-            </p>
-          ))}
-        </div>
-        {exercises.map((ex) => (
-          <Link key={ex.id} to={`/practice/${ex.id}`} className="btn btn-quiet mt-3 w-full">
-            {t('lesson.exercise', { title: ex.title })}
-          </Link>
-        ))}
-      </Section>
-
-      {/* 5. Key takeaways */}
+      {/* 4. Key takeaways */}
       <Section title={t('lesson.takeaways')}>
         <ul className="mt-3 space-y-3 text-lg">
           {lesson.takeaways.map((item, i) => (
@@ -188,10 +208,26 @@ function LessonBody({ lesson }: { lesson: FullLesson }) {
         </Section>
       )}
 
-      {/* 6. Quick check */}
+      {/* 5. Quick check */}
       <Section title={t('lesson.quickCheck')}>
         <p className="text-ink-soft mt-1">{t('lesson.quickCheckIntro')}</p>
-        <QuickCheck questions={lesson.quickCheck} />
+        <QuickCheck lessonId={lesson.id} questions={lesson.quickCheck} />
+      </Section>
+
+      {/* 6. Try it: last, once the ideas are clear */}
+      <Section title={t('lesson.tryIt')}>
+        <div className="bg-accent-soft mt-3 space-y-3 rounded-3xl p-5 text-lg">
+          {lesson.tryIt.map((p, i) => (
+            <p key={i}>
+              <RichText text={p} />
+            </p>
+          ))}
+        </div>
+        {exercises.map((ex) => (
+          <Link key={ex.id} to={`/practice/${ex.id}`} className="btn btn-quiet mt-3 w-full">
+            {t('lesson.exercise', { title: ex.title })}
+          </Link>
+        ))}
       </Section>
 
       <Section title={t('lesson.notes')}>
@@ -208,17 +244,10 @@ function LessonBody({ lesson }: { lesson: FullLesson }) {
         />
       </Section>
 
-      {/* 7. Next lesson */}
-      <div className="mt-10">
-        <button type="button" onClick={finish} className="btn btn-primary min-h-14 w-full text-lg">
-          {next ? t('lesson.doneNext') : t('lesson.doneBack')}
-        </button>
-        {next && (
-          <p className="text-ink-soft mt-2 text-center text-sm">
-            {t('lesson.nextIs', { title: next.title })}
-          </p>
-        )}
-      </div>
+      {/* 7. Finish */}
+      <button type="button" onClick={finish} className="btn btn-primary mt-10 min-h-14 w-full text-lg">
+        {t('lesson.finish')}
+      </button>
     </Page>
   );
 }

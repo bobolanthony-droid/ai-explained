@@ -3,19 +3,22 @@ import { useTranslation } from 'react-i18next';
 import { RichText } from '@/components/RichText';
 import { CheckIcon } from '@/components/icons';
 import type { FullLesson } from '@/content/lessons';
+import { recordAnswer, useProgress } from '@/store/progress';
+import { POINTS, quizKey } from '@/store/progressLogic';
 
 type Question = FullLesson['quickCheck'][number];
 
 /**
- * Low-stakes questions. No score, no red crosses: every choice gets a kind
- * explanation, and you can simply pick again.
+ * Low-stakes questions. No red crosses, nothing to lose: every choice gets a
+ * kind explanation, and you can simply pick again. Right answers earn points.
  *
  * The choice is remembered by position, so switching language mid-question
  * keeps your answer.
  */
-function QuestionCard({ question, number }: { question: Question; number: number }) {
+function QuestionCard({ question, number, answerKey }: { question: Question; number: number; answerKey: string }) {
   const { t } = useTranslation();
   const [picked, setPicked] = useState<number | null>(null);
+  const saved = useProgress((s) => s.answers[answerKey]);
   const chosen = picked === null ? null : question.options[picked];
 
   return (
@@ -30,7 +33,10 @@ function QuestionCard({ question, number }: { question: Question; number: number
             key={i}
             type="button"
             aria-pressed={picked === i}
-            onClick={() => setPicked(i)}
+            onClick={() => {
+              setPicked(i);
+              recordAnswer(answerKey, option.correct === true);
+            }}
             className={`flex min-h-12 w-full items-center rounded-2xl border px-4 py-2 text-left font-semibold ${
               picked === i ? 'border-primary bg-primary-soft border-2' : 'border-line-strong'
             }`}
@@ -46,6 +52,7 @@ function QuestionCard({ question, number }: { question: Question; number: number
             <p className={`eyebrow flex items-center gap-1 ${chosen.correct ? 'text-primary' : 'text-accent-ink'}`}>
               {chosen.correct && <CheckIcon />}
               {chosen.correct ? t('lesson.correctTag') : t('lesson.retryTag')}
+              {chosen.correct && saved && <span className="ml-1">{t('points.plus', { count: POINTS[saved] })}</span>}
             </p>
             <p className="mt-1">
               <RichText text={chosen.reply} />
@@ -57,11 +64,11 @@ function QuestionCard({ question, number }: { question: Question; number: number
   );
 }
 
-export function QuickCheck({ questions }: { questions: Question[] }) {
+export function QuickCheck({ lessonId, questions }: { lessonId: string; questions: Question[] }) {
   return (
     <>
       {questions.map((q, i) => (
-        <QuestionCard key={i} question={q} number={i + 1} />
+        <QuestionCard key={i} question={q} number={i + 1} answerKey={quizKey(lessonId, i)} />
       ))}
     </>
   );

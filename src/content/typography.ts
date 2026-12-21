@@ -15,8 +15,8 @@ export function frenchTypography(s: string): string {
     .replace(/ :/g, `${NBSP}:`)
     .replace(/« /g, `«${NBSP}`)
     .replace(/ »/g, `${NBSP}»`)
-    // Curly apostrophe between letters, and before a [[link]] as in "L'[[ai|IA]]".
-    .replace(/(\p{L})'(?=\p{L}|\[\[)/gu, '$1’');
+    // Curly apostrophe between letters, and before a [[link]] or **bold** as in "L'[[ai|IA]]".
+    .replace(/(\p{L})'(?=\p{L}|\[\[|\*\*)/gu, '$1’');
 }
 
 /** Apply `fn` to every string value in a nested structure (keys are untouched). */
