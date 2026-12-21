@@ -31,7 +31,7 @@ export function markExerciseTried(exerciseId: string) {
   );
 }
 
-/** Save an answer to a question (see quizKey / spotKey). Points follow from it. */
+/** Save an answer to a question (see quizKey / writeKey). Points follow from it. */
 export function recordAnswer(key: string, right: boolean) {
   set((p) => ({ answers: { ...p.answers, [key]: answerResult(p.answers[key], right) } }));
 }

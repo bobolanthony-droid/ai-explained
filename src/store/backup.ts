@@ -73,6 +73,7 @@ const READERS: Record<string, (s: Record<string, unknown>) => Record<string, unk
         : undefined,
       favourites: strings(s.favourites),
       draft: textRecord(s.draft),
+      practice: textRecord(s.practice),
     }),
   }),
   settings: (s) =>

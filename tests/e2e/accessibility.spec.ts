@@ -74,15 +74,16 @@ for (const [locale, theme] of [
   ['en', 'dark'],
   ['fr', 'light'],
 ] as const) {
-  test(`locked levels and a corrected exercise are accessible (${locale}, ${theme})`, async ({ page }) => {
+  test(`locked levels and a checked prompt are accessible (${locale}, ${theme})`, async ({ page }) => {
     await prepare(page, locale, theme, 'standard', []);
     for (const path of ['/', '/learn/keeping-up', '/practice/summarise-email']) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       if (path.startsWith('/practice')) {
-        // Tap every line of the made-up answer, so all the corrections show.
-        const lines = page.locator('main ul li > button');
-        for (let i = 0; i < (await lines.count()); i++) await lines.nth(i).click();
+        // A half-finished prompt, so found and missing ingredients both show.
+        await page.locator('#practice-prompt').fill('Résume ceci en trois points. Summarise in three points.');
+        await page.locator('#practice-prompt + button').click();
+        await page.locator('details summary').click();
       }
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
       expect(results.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`), `violations on ${path}`).toEqual([]);

@@ -1,18 +1,23 @@
-# Hands-on exercises (English). The user does them in an AI tool they already have.
-# Every exercise uses made-up text, so nobody needs to paste real work data.
+# Hands-on exercises (English). The user writes a prompt; the app checks what is in it.
+# Every situation is made up, so nobody needs to use real work data.
 #
-#   goal           one line
-#   sampleText     optional made-up text to paste
-#   starterPrompt  the first prompt to copy
-#   good           what a good answer looks like
-#   better         a tweak, with a second prompt to copy
-#   spot           a made-up AI answer with planted mistakes, which the app corrects.
-#                  "mistake: true" marks the wrong parts; "why" is shown after a tap
+#   goal        one line
+#   situation   what the user needs, with every fact the prompt should use
+#   sampleText  optional made-up text to paste into the AI tool
+#   weak        the prompt most people would start with (must miss some checks)
+#   checks      name, and hint shown when the app cannot find it in the prompt.
+#               What the app looks for is in content/shared/practice.yaml
+#   example     a good prompt (must pass every check)
+#   good        what a good answer looks like, once tried in an AI tool
+#   next        a follow-up to try in the same chat
 
 - id: summarise-email
-  title: Summarise a long email
+  title: "Ask for a useful summary"
   minutes: 5
-  goal: Turn a long, messy email into a few clear points.
+  goal: "Get a long email turned into just what one person needs."
+  situation:
+    - "Your colleague Mia was on holiday. She is back tomorrow, and a long email about the office move is waiting for her."
+    - "You want to send her a short summary. Above all, she needs the dates and what she has to do."
   sampleText: |-
     Subject: Office move, an update and a few other things
 
@@ -22,158 +27,127 @@
 
     Thanks,
     Dan
-  starterPrompt: |-
-    Summarise the email below in three bullet points. Then list any dates I need to remember.
+  weak: "Summarise this email."
+  checks:
+    - id: task
+      label: "What you want"
+      hint: "Say what the AI should do with the email. “Summarise” is a good start."
+    - id: audience
+      label: "Who it is for"
+      hint: "Say who will read it. Mia was away, so she knows nothing about the move."
+    - id: format
+      label: "The shape"
+      hint: "Say how long, or in what shape. Three short points, for example, or a small table."
+    - id: focus
+      label: "What to keep"
+      hint: "Say what matters most. Mia needs the dates and what she has to do."
+  example: |-
+    Summarise the email below for Mia, a colleague who was on holiday. Use three short points. Then list the dates and what she needs to do.
 
     [paste the email here]
   good:
-    - It is much shorter than the email.
-    - It keeps the key facts. These are the new move date and what you must do.
-    - The dates match the email. Check them yourself.
-  better:
-    text: Now say who the summary is for and what shape you want.
-    prompt: |-
-      Summarise the same email for someone who was on holiday. Give me a table with two columns: "Date" and "What I need to do".
-  spot:
-    intro: "Another AI summed up the same email. It slipped up three times. Tap the lines that are wrong."
-    parts:
-      - id: move-date
-        text: "The move to Riverside is on Monday 7th."
-        mistake: true
-        why: "The email says Monday 14th. The 7th was the old date. AI often mixes up two dates in the same text."
-      - id: labels
-        text: "Label every crate with your name and your new desk number."
-        why: "This line is right. The email asks for both."
-      - id: parking
-        text: "Parking is limited. There are 20 spaces."
-        why: "This line is right. The number matches the email."
-      - id: lunch
-        text: "Lunch is free for everyone on the first day."
-        mistake: true
-        why: "The email never mentions lunch. The AI made it up. Always look for things that were not in your text."
-      - id: crates
-        text: "Date to remember: the crates arrive on Thursday 10th."
-        why: "This line is right. It matches the email."
-      - id: shutdown
-        text: "Date to remember: shut down your computer by 4pm on Thursday 10th."
-        mistake: true
-        why: "It is Friday 11th. The time is right, but the day is wrong. Half-right lines are the easiest to miss."
+    - "It is much shorter than the email."
+    - "The move is on Monday 14th, not the 7th. Check every date against the email."
+    - "It says what Mia must do."
+  next: "Reply in the same chat. “Put the dates in a table with two columns.”"
 
 - id: better-question
-  title: Ask a better question
+  title: "Ask for ideas that fit"
   minutes: 6
-  goal: See how a role, some context and a format change the answer.
-  starterPrompt: |-
-    Give me ideas for a team lunch.
+  goal: "Give enough detail to get ideas you can really use."
+  situation:
+    - "You are planning a team lunch. There are 12 of you. Two people are vegetarian and one does not eat gluten."
+    - "You have one hour. You want a few ideas that you can compare at a glance."
+  weak: "Give me ideas for a team lunch."
+  checks:
+    - id: role
+      label: "A role"
+      hint: "Say who the AI should be. For example, “You are an office manager who plans team events.”"
+    - id: people
+      label: "How many people"
+      hint: "Say how many of you there are. An idea for 4 may not work for 12."
+    - id: diet
+      label: "What people can eat"
+      hint: "Mention the two vegetarians and the person who does not eat gluten."
+    - id: time
+      label: "The time you have"
+      hint: "Say that you have one hour. If not, the AI may send you across town."
+    - id: format
+      label: "The shape"
+      hint: "Say how you want the ideas. Three ideas in a table are easy to compare."
+  example: |-
+    You are an office manager who plans friendly team events. Suggest three team lunch ideas for 12 people. Two are vegetarian and one does not eat gluten. We have one hour. Put the ideas in a table, with what to order and why it suits everyone.
   good:
-    - The first answer is general. That is normal. You gave it very little to work with.
-    - The second answer fits your team, not just any team.
-    - It uses the limits you gave. These are the time, the budget and the food needs.
-  better:
-    text: Now ask again in the same chat. This time give a role, some context and a format.
-    prompt: |-
-      You are an office manager who plans friendly team events. We are 12 people. Two are vegetarian and one does not eat gluten. We have one hour and [amount] per person. Suggest three team lunch ideas. Put them in a table with the cost, what to order, and why it suits everyone.
-  spot:
-    intro: "Another AI answered the second prompt. Three parts ignore what you asked for. Tap them."
-    parts:
-      - id: people
-        text: "Here are three lunch ideas for your team of 12."
-        why: "This line is fine. It uses the right number of people, and it gives three ideas as asked."
-      - id: tacos
-        text: "Idea 1. A taco bar in the office, with corn tortillas, beans, vegetables and chicken."
-        why: "This idea fits. Corn tortillas contain no gluten, and the beans suit the vegetarians. You would still check with the caterer."
-      - id: ribs
-        text: "Idea 2. One big plate of ribs for everyone to share."
-        mistake: true
-        why: "Two people are vegetarian. They would have nothing to eat. The AI lost sight of one of your limits."
-      - id: far
-        text: "Idea 3. A restaurant across town. Allow two and a half hours."
-        mistake: true
-        why: "You said one hour. An idea can sound nice and still break your rules."
-      - id: format
-        text: "I have written the ideas as a list, not as a table."
-        mistake: true
-        why: "You asked for a table. Just reply, “Put this in a table.” It will fix it."
+    - "The ideas fit your team, not just any team."
+    - "Everyone can eat, and it all fits in an hour."
+    - "You can compare the ideas quickly."
+  next: "Reply in the same chat. “Give me two cheaper ideas.”"
 
 - id: draft-improve
-  title: Draft a message, then improve it
-  minutes: 7
-  goal: Get a first draft, then shape it in two short steps.
-  starterPrompt: |-
-    Write a short message to my team. Our Thursday meeting moves from 10am to 2pm this week, because the meeting room is being painted. It will be in Room 4 instead.
+  title: "Get a message drafted"
+  minutes: 5
+  goal: "Give the AI every fact, so it has nothing to invent."
+  situation:
+    - "Your Thursday team meeting moves from 10am to 2pm. This is for this week only. The usual room is being painted, so you will meet in Room 4."
+    - "Your team likes messages that are short and friendly."
+  weak: "Write a message to say the meeting has moved."
+  checks:
+    - id: when
+      label: "The new time"
+      hint: "Give the new time, 2pm. If you leave it out, the AI may make one up."
+    - id: where
+      label: "The place"
+      hint: "Say where you will meet. It is Room 4."
+    - id: scope
+      label: "For how long"
+      hint: "Say it is for this week only. If not, people may think it is for good."
+    - id: tone
+      label: "The tone or length"
+      hint: "Say how it should sound. Your team likes short and friendly."
+  example: |-
+    Write a short, friendly message to my team. This week only, our Thursday meeting moves from 10am to 2pm, because our room is being painted. We will meet in Room 4.
   good:
-    - The first draft has all the facts. These are the day, the new time, the reason and the room.
-    - After your changes, it sounds like something you would send.
-    - It is short enough to read in ten seconds.
-  better:
-    text: Now improve it in the same chat. Ask for one change at a time.
-    prompt: |-
-      Make it shorter and friendlier. Put the new time and the room in the first line.
-  spot:
-    intro: "Another AI wrote the same message. Three lines do not match what you asked. Tap them."
-    parts:
-      - id: hello
-        text: "Hi team, a quick change for this week."
-        why: "This line is fine. It is short and friendly, and the change is indeed for this week."
-      - id: time
-        text: "Our Thursday meeting moves from 10am to 3pm."
-        mistake: true
-        why: "You said 2pm. One wrong digit, and half the team comes late. Always check times."
-      - id: reason
-        text: "Our usual room is being painted."
-        why: "This line is right. That is the reason you gave."
-      - id: room
-        text: "We will meet in Room 4."
-        why: "This line is right. It is the room you gave."
-      - id: laptop
-        text: "Please bring your laptop and last month's figures."
-        mistake: true
-        why: "You never asked for this. The AI added it because messages like this often say so."
-      - id: always
-        text: "We will keep this new time from now on."
-        mistake: true
-        why: "You said this week only. A small extra line can change the whole message."
+    - "It has the day, the new time, the reason and the room."
+    - "It adds nothing you did not say."
+    - "You can read it in ten seconds."
+  next: "Reply in the same chat. “Put the new time and the room in the first line.”"
 
 - id: fact-check
-  title: Fact-check an AI answer
-  minutes: 8
-  goal: Practise spotting answers that sound right but may not be.
-  starterPrompt: |-
-    Tell me five facts about the history of the paperclip. Give a source for each one.
+  title: "Ask for facts you can check"
+  minutes: 6
+  goal: "Write a prompt that makes the answer easy to check."
+  situation:
+    - "Your manager wants five facts about remote work for a presentation."
+    - "You know that AI can make things up. So you want to be able to check each fact."
+  weak: "Tell me about remote work."
+  checks:
+    - id: number
+      label: "How many"
+      hint: "Say how many facts you want. Your manager asked for five."
+    - id: audience
+      label: "What it is for"
+      hint: "Say what you will use them for. The AI can then pick facts that suit a presentation."
+    - id: sources
+      label: "Where they come from"
+      hint: "Ask for a source for each fact. Without one, you have nothing to check."
+    - id: doubt
+      label: "What it is unsure about"
+      hint: "Ask the AI which facts it is least sure about. It will not always tell you by itself."
+  example: |-
+    Give me five facts about remote work for a presentation to my manager. Give a source for each one. Then tell me which facts you are least sure about, so I can check them first.
   good:
-    - You notice that the answer sounds confident. That tells you nothing about whether it is true.
-    - You search for at least one source yourself, outside the chat.
-    - You find out which facts hold up. Some sources may be wrong, or may not exist.
-  better:
-    text: Now ask it to judge its own answer. Then check one fact yourself.
-    prompt: |-
-      Look at your last answer again. Which of these facts are you least sure about, and why? Which sources should I check myself?
-  spot:
-    intro: "Another AI answered the same prompt. Three facts should make you doubt. Tap them."
-    parts:
-      - id: norway
-        text: "In the Second World War, some people in Norway wore a paperclip as a quiet sign of unity."
-        why: "It sounds odd, but it holds up. History books tell this story. A surprising fact is not always a false one."
-      - id: exact
-        text: "Exactly 4,382,117 paperclips were sold in Paris in 1899. Source: a study."
-        mistake: true
-        why: "The number is far too exact, and “a study” is not a source. Which study? By whom? We made this one up."
-      - id: gem
-        text: "The best-known shape is called the Gem."
-        why: "This one holds up. A quick search confirms it in many places."
-      - id: book
-        text: "Paperclips lost ground to email. Source: “Paperclips in the Internet Age”, a book from 1923."
-        mistake: true
-        why: "There was no internet in 1923, so this book cannot exist. AI can invent a title that looks real."
-      - id: everyone
-        text: "One person alone invented the paperclip. Source: everyone knows this."
-        mistake: true
-        why: "“Everyone knows” is never a source. In fact, several people designed paperclips at around the same time."
+    - "Each fact has a source with a name, not just “a study”."
+    - "You look up at least one source yourself, outside the chat. Some may not exist."
+    - "You drop any fact you cannot check."
+  next: "Reply in the same chat. “Look at your answer again. Is there anything you would change?”"
 
 - id: reusable-project
-  title: Set up reusable instructions
-  minutes: 10
-  goal: Save your rules once, so a task you repeat takes less time.
+  title: "Write rules you can reuse"
+  minutes: 8
+  goal: "Write your rules once, so a task you repeat takes less time."
+  situation:
+    - "Every Friday, you turn rough notes into a team update. You want to write your rules once and use them each week."
+    - "Your team likes short points and plain words, with the big news at the top. And the AI must stick to your notes."
   sampleText: |-
     Team update notes, week 12
     - new printer installed on floor 2, it works
@@ -181,41 +155,28 @@
     - client visit moved to the 21st
     - reminder, timesheets are due Friday at noon
     - the kitchen fridge will be cleared out on Thursday evening
-  starterPrompt: |-
+  weak: "Write my team update."
+  checks:
+    - id: order
+      label: "What comes first"
+      hint: "Say what goes at the top. Your team wants the most important news first."
+    - id: format
+      label: "The shape"
+      hint: "Say what it should look like. Your team likes short points, one line each."
+    - id: tone
+      label: "The style"
+      hint: "Say how it should sound. Plain, friendly words, for example."
+    - id: limits
+      label: "What to avoid"
+      hint: "Tell it to add nothing that is not in your notes. This is the rule people forget most."
+  example: |-
     You help me write my weekly team update. Follow these rules every time.
     - Use plain, friendly words.
     - Start with the most important item.
-    - Use short bullet points, one line each.
-    - Put dates in bold.
+    - Use short points, one line each.
     - Never add anything that is not in my notes. If something is unclear, ask me.
   good:
-    - The update follows every rule you set.
-    - It adds nothing that was not in the notes.
-    - Next week, you only paste in new notes. The rules are already there.
-  better:
-    text: Save the rules above in a project or in custom instructions, if your tool has them. Then send the sample notes with this short prompt.
-    prompt: |-
-      Here are this week's notes. Write the update.
-
-      [paste the notes here]
-  spot:
-    intro: "Another AI wrote the update from the same notes. Three lines break your rules. Tap them."
-    parts:
-      - id: client
-        text: "The client visit has moved to **the 21st**."
-        why: "This line is right. The date is correct and in bold, and the big news comes first."
-      - id: timesheets
-        text: "Timesheets are due **Friday at noon**."
-        why: "This line is right. It is short, clear and in your notes."
-      - id: jo
-        text: "Jo is back from leave on **Tuesday**."
-        mistake: true
-        why: "Your notes say Monday. The line follows the style rules, but the fact is wrong."
-      - id: printer
-        text: "The new printer on floor 2 works, and it prints in colour."
-        mistake: true
-        why: "Your notes never mention colour. You had a rule for this. “Never add anything that is not in my notes.”"
-      - id: fridge
-        text: "Kindly be informed that a refrigerator clearance operation is scheduled for **Thursday evening**."
-        mistake: true
-        why: "The fact is right, but the words are stiff. Your first rule asks for plain, friendly words."
+    - "The update follows every rule you set."
+    - "It adds nothing that was not in the notes."
+    - "Next week, you only paste in new notes."
+  next: "Save your rules in a project or in custom instructions, if your tool has them. Then you will not have to paste them again."

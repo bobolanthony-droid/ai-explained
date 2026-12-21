@@ -37,9 +37,9 @@ export const SharedSchema = z.strictObject({
       }),
     ),
   }),
-  /** Exercise order, the lesson whose "Try it" links to it, and which prompt the "spot" answer replies to. */
+  /** Exercise order, the lesson whose "Try it" links to it, and the words that show each ingredient is in the prompt. */
   practice: z.strictObject({
-    exercises: z.array(z.strictObject({ id, lesson: id, spotPrompt: z.enum(['starter', 'better']) })),
+    exercises: z.array(z.strictObject({ id, lesson: id, checks: z.array(z.strictObject({ id, match: z.array(text).min(1) })).min(3) })),
   }),
   /** In-app feedback: the questions, and the form service that collects the answers. */
   feedback: z.strictObject({
@@ -170,7 +170,7 @@ export const TermSchema = z.strictObject({
 });
 export type Term = z.infer<typeof TermSchema>;
 
-/** A hands-on exercise, done in whatever AI tool the user already has. */
+/** An exercise: a situation, and the user writes the prompt. The app checks it on the device. */
 export const ExerciseSchema = z.strictObject({
   id,
   title: text,
@@ -178,19 +178,18 @@ export const ExerciseSchema = z.strictObject({
   goal: text,
   /** Made-up text the user can safely paste. */
   sampleText: text.optional(),
-  starterPrompt: text,
-  /** What a good answer looks like. */
+  /** What the user needs, with every fact the prompt should use. */
+  situation: paragraphs,
+  /** The prompt most people would start with. */
+  weak: text,
+  /** Name and hint for each check. What the app looks for is in shared/practice.yaml. */
+  checks: z.array(z.strictObject({ id, label: text, hint: text })).min(3),
+  /** A good prompt, shown after the first check. */
+  example: text,
+  /** What a good answer looks like, once tried in an AI tool. */
   good: z.array(text).min(2),
-  /** The "make it better" tweak, with a second prompt to copy. */
-  better: z.strictObject({ text, prompt: text }),
-  /**
-   * "Spot the mistakes": a made-up AI answer, cut into parts, some of them wrong.
-   * The app corrects every tap and explains why. Works without any AI tool.
-   */
-  spot: z.strictObject({
-    intro: text,
-    parts: z.array(z.strictObject({ id, text, mistake: z.literal(true).optional(), why: text })).min(4),
-  }),
+  /** A follow-up to try in the same chat. */
+  next: text,
 });
 export type Exercise = z.infer<typeof ExerciseSchema>;
 

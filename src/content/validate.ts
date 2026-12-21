@@ -4,15 +4,16 @@
  * Returns a list of human-readable problems; empty means all good.
  */
 import { LESSON_BODY_FIELDS } from './lessons';
+import { promptHas } from './promptCheck';
 import { PLACEHOLDER, parseRichText, termLinks, wordCount } from './richtext';
 import type { LocaleContent, Shared } from './schema';
 
 /** Glossary definitions must stay one short sentence. */
 export const MAX_DEFINITION_WORDS = 20;
 
-/** Lesson text and exercise parts are drawn by <RichText>; titles and prompts are not. */
+/** Lesson text and parts of exercises are drawn by <RichText>; titles and prompts are not. */
 const BOLD_ALLOWED =
-  /^content\.(lessons\.[^.]+\.(opener|idea|example\.paragraphs|sections\.\d+\.(paragraphs|points)|takeaways|tryIt)|exercises\.[^.]+\.spot\.parts\.[^.]+\.text)/;
+  /^content\.(lessons\.[^.]+\.(opener|idea|example\.paragraphs|sections\.\d+\.(paragraphs|points)|takeaways|tryIt)|exercises\.[^.]+\.(situation|good|next))/;
 
 function duplicates(ids: string[]): string[] {
   return [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
@@ -116,12 +117,19 @@ export function crossCheck(shared: Shared, locale: LocaleContent, code: string):
     if (!inPath.includes(e.lesson)) say(`exercise "${e.id}": unknown lesson "${e.lesson}"`);
   }
   for (const e of locale.exercises) {
-    for (const id of duplicates(e.spot.parts.map((p) => p.id))) say(`exercise "${e.id}": part "${id}" appears more than once`);
-    const mistakes = e.spot.parts.filter((p) => p.mistake).length;
-    // Something to find, and something right to leave alone.
-    if (mistakes < 2 || e.spot.parts.length - mistakes < 2) {
-      say(`exercise "${e.id}": needs at least 2 mistakes and 2 correct parts (has ${mistakes} of ${e.spot.parts.length})`);
+    const checks = shared.practice.exercises.find((s) => s.id === e.id)?.checks;
+    if (!checks) continue; // already reported above
+    const ids = checks.map((c) => c.id).join(', ');
+    const worded = e.checks.map((c) => c.id).join(', ');
+    if (ids !== worded) {
+      say(`exercise "${e.id}": checks are "${worded}" but shared/practice.yaml has "${ids}"`);
+      continue;
     }
+    // The checker must accept our own good prompt, and have something to say about the weak one.
+    const missing = checks.filter((c) => !promptHas(e.example, c.match)).map((c) => c.id);
+    if (missing.length) say(`exercise "${e.id}": the example prompt fails its own check(s): ${missing.join(', ')}`);
+    const absent = checks.filter((c) => !promptHas(e.weak, c.match)).length;
+    if (absent < 2) say(`exercise "${e.id}": the weak prompt should miss at least 2 checks (misses ${absent})`);
   }
 
   // ----- Prompt Toolkit -----

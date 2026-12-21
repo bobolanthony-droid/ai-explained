@@ -28,6 +28,9 @@ export function toggleFavourite(key: string) {
 export function setDraft(id: RecipeId, value: string) {
   set((s) => ({ draft: { ...s.draft, [id]: value } }));
 }
+export function setPracticeDraft(exerciseId: string, value: string) {
+  set((s) => ({ practice: { ...s.practice, [exerciseId]: value } }));
+}
 export function clearDraft() {
   set({ draft: {} });
 }

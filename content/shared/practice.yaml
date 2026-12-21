@@ -1,20 +1,74 @@
 # Exercise order on the Practice tab, and the lesson each one goes with
 # (that lesson's "Try it" section links to the exercise).
-# `spotPrompt`: which prompt the made-up answer in "Spot the mistakes" replies to.
 # The wording is in content/<language>/exercises.yaml (same ids).
+#
+# `checks`: what the app looks for in the prompt the user writes.
+#   id     its name and its hint are in each language's exercises.yaml
+#   match  words that show it is there, English and French together (people may
+#          write in either). Written in lower case without accents. Each one
+#          matches the START of a word ("resum" finds "Résume" and "résumé");
+#          add \b at the end to match a whole word. Simple regular expressions work.
+# The build checks that the example prompt passes every check in every
+# language, and that the weak prompt does not.
 exercises:
   - id: summarise-email
     lesson: everyday-wins
-    spotPrompt: starter
+    checks:
+      - id: task
+        match: [resum, synthe, summar, sum up, main points, key points, l'essentiel, points cles]
+      - id: audience
+        match: ['mia\b', 'lea\b', colleague, collegue, holiday, 'on leave', conge, vacances, absen]
+      - id: format
+        match: ['points\b', bullet, puce, list, table, line, ligne, sentence, phrase, short, court, bref, brief, '[0-9]+ (words|mots)']
+      - id: focus
+        match: ['dates?\b', to do, action, a faire, doit faire, needs? to, must do, deadline, echeance]
+
   - id: better-question
     lesson: good-prompt
-    spotPrompt: better
+    checks:
+      - id: role
+        match: [you are an?, tu es, vous etes, act as, agis comme, imagine que tu, 'role\b', as an?, en tant que]
+      - id: people
+        match: ['12\b', twelve, douze]
+      - id: diet
+        match: [vegetar, gluten]
+      - id: time
+        match: [hour, heure, '1 ?h\b', '60 ?min']
+      - id: format
+        match: [table, tableau, list, column, colonne, three, trois, '3\b', compar]
+
   - id: draft-improve
     lesson: everyday-wins
-    spotPrompt: starter
+    checks:
+      - id: when
+        match: ['14 ?h', '14:00', '2(:00)? ?pm', two o.clock, 2 o.clock]
+      - id: where
+        match: ['room (4|four)\b', 'salle (4|quatre)\b']
+      - id: scope
+        match: [this week, just this, cette semaine, only, seulement, uniquement]
+      - id: tone
+        match: [short, brief, court, bref, friendly, warm, chaleureu, convivial, amical, sympa, simple, tone, '[0-9]+ (words|mots)']
+
   - id: fact-check
     lesson: how-chatbots-think
-    spotPrompt: starter
+    checks:
+      - id: number
+        match: ['5\b', five, cinq]
+      - id: audience
+        match: [presentation, manager, boss, responsable, slide, diapo, meeting, reunion]
+      - id: sources
+        match: [source, reference, 'links?\b', 'liens?\b']
+      - id: doubt
+        match: ['sure\b', unsure, uncertain, incertain, 'certain\b', '(moins|pas|peu|es) surs?\b', 'sures?\b', doubt, doute, verif, check, confirm]
+
   - id: reusable-project
     lesson: workspace
-    spotPrompt: starter
+    checks:
+      - id: order
+        match: [important, priorit, first, d'abord, en premier]
+      - id: format
+        match: ['points\b', bullet, puce, list, one line, une ligne, short, court]
+      - id: tone
+        match: [plain, simple, friendly, warm, chaleureu, clear, clair, jargon]
+      - id: limits
+        match: [never add, do not add, don't add, n'ajoute, sans ajouter, invent, only, uniquement, seulement]

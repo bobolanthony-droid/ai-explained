@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-/** The "Before you paste anything" reminder, shown on every practice screen. */
+/** The "Before you paste anything" reminder, shown where an exercise invites the user to try a real AI tool. */
 export function SafetyNote() {
   const { t } = useTranslation();
   return (

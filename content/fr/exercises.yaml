@@ -1,11 +1,14 @@
-# Exercices pratiques (français). À faire dans un outil d'IA que la personne a déjà.
-# Chaque exercice fournit un texte inventé : inutile de coller de vraies données de travail.
+# Exercices pratiques (français). La personne écrit un prompt ; l'appli vérifie ce qu'il contient.
+# Chaque situation est inventée : inutile d'utiliser de vraies données de travail.
 # Dans les prompts, on tutoie l'IA (usage courant) ; on vouvoie toujours la personne qui lit.
 
 - id: summarise-email
-  title: Résumer un long e-mail
+  title: "Demander un résumé utile"
   minutes: 5
-  goal: Transformer un e-mail long et confus en quelques points clairs.
+  goal: "Tirer d'un long e-mail juste ce qu'il faut à une personne."
+  situation:
+    - "Votre collègue Léa était en congé. Elle revient demain, et un long e-mail sur le déménagement des bureaux l'attend."
+    - "Vous voulez lui envoyer un court résumé. Elle a surtout besoin des dates et de ce qu'elle doit faire."
   sampleText: |-
     Objet : Déménagement des bureaux, le point et deux ou trois autres choses
 
@@ -15,158 +18,127 @@
 
     Merci,
     David
-  starterPrompt: |-
-    Résume l'e-mail ci-dessous en trois points. Ensuite, liste les dates que je dois retenir.
+  weak: "Résume cet e-mail."
+  checks:
+    - id: task
+      label: "Ce que vous voulez"
+      hint: "Dites ce que l'IA doit faire de l'e-mail. « Résume » est un bon début."
+    - id: audience
+      label: "Pour qui"
+      hint: "Dites qui va le lire. Léa était absente, elle ne sait rien du déménagement."
+    - id: format
+      label: "La forme"
+      hint: "Dites quelle longueur ou quelle forme vous voulez. Trois points courts, par exemple, ou un petit tableau."
+    - id: focus
+      label: "Ce qu'il faut garder"
+      hint: "Dites ce qui compte le plus. Léa a besoin des dates et de ce qu'elle doit faire."
+  example: |-
+    Résume l'e-mail ci-dessous pour Léa, une collègue qui était en congé. Fais trois points courts. Liste ensuite les dates et ce qu'elle doit faire.
 
     [collez l'e-mail ici]
   good:
-    - Elle est bien plus courte que l'e-mail.
-    - Elle garde l'essentiel. C'est-à-dire la nouvelle date du déménagement et ce que vous devez faire.
-    - Les dates correspondent à celles de l'e-mail. Vérifiez-les vous-même.
-  better:
-    text: Précisez maintenant à qui s'adresse le résumé et la forme que vous voulez.
-    prompt: |-
-      Résume le même e-mail pour une personne qui était en congé. Présente le résultat dans un tableau à deux colonnes : « Date » et « Ce que je dois faire ».
-  spot:
-    intro: "Une autre IA a résumé le même e-mail. Elle a fait trois erreurs. Touchez les lignes qui sont fausses."
-    parts:
-      - id: move-date
-        text: "Le déménagement aux Quais a lieu le lundi 7."
-        mistake: true
-        why: "L'e-mail dit lundi 14. Le 7 était l'ancienne date. L'IA mélange souvent deux dates d'un même texte."
-      - id: labels
-        text: "Inscrivez sur chaque caisse votre nom et le numéro de votre nouveau bureau."
-        why: "Cette ligne est juste. L'e-mail demande bien les deux."
-      - id: parking
-        text: "Le stationnement est limité. Il y a 20 places."
-        why: "Cette ligne est juste. Le chiffre est bien celui de l'e-mail."
-      - id: lunch
-        text: "Le déjeuner est offert à tous le premier jour."
-        mistake: true
-        why: "L'e-mail ne parle jamais de déjeuner. L'IA l'a inventé. Cherchez toujours ce qui ne figurait pas dans votre texte."
-      - id: crates
-        text: "Date à retenir : les caisses arrivent le jeudi 10."
-        why: "Cette ligne est juste. Elle correspond à l'e-mail."
-      - id: shutdown
-        text: "Date à retenir : éteignez votre poste avant 16 h le jeudi 10."
-        mistake: true
-        why: "C'est le vendredi 11. L'heure est juste, mais pas le jour. Une ligne à moitié juste est la plus facile à manquer."
+    - "Il est bien plus court que l'e-mail."
+    - "Le déménagement est le lundi 14, pas le 7. Comparez chaque date avec l'e-mail."
+    - "Il dit ce que Léa doit faire."
+  next: "Répondez dans la même conversation. « Mets les dates dans un tableau à deux colonnes. »"
 
 - id: better-question
-  title: Poser une meilleure question
+  title: "Demander des idées qui vous vont"
   minutes: 6
-  goal: Voir comment un rôle, un peu de contexte et un format changent la réponse.
-  starterPrompt: |-
-    Donne-moi des idées pour un déjeuner d'équipe.
+  goal: "Donner assez de détails pour obtenir des idées vraiment utiles."
+  situation:
+    - "Vous organisez un déjeuner d'équipe. Vous êtes 12. Deux personnes sont végétariennes et une ne mange pas de gluten."
+    - "Vous avez une heure. Vous voulez quelques idées, faciles à comparer d'un coup d'œil."
+  weak: "Donne-moi des idées pour un déjeuner d'équipe."
+  checks:
+    - id: role
+      label: "Un rôle"
+      hint: "Dites qui l'IA doit être. Par exemple, « Tu es responsable de bureau et tu organises des moments d'équipe. »"
+    - id: people
+      label: "Le nombre de personnes"
+      hint: "Dites combien vous êtes. Une idée pour 4 ne marche pas toujours pour 12."
+    - id: diet
+      label: "Ce que chacun peut manger"
+      hint: "Parlez des deux personnes végétariennes et de celle qui ne mange pas de gluten."
+    - id: time
+      label: "Le temps disponible"
+      hint: "Dites que vous avez une heure. Sinon, l'IA peut vous envoyer à l'autre bout de la ville."
+    - id: format
+      label: "La forme"
+      hint: "Dites comment présenter les idées. Trois idées dans un tableau se comparent facilement."
+  example: |-
+    Tu es responsable de bureau et tu organises des moments d'équipe conviviaux. Propose trois idées de déjeuner pour 12 personnes. Deux sont végétariennes et une ne mange pas de gluten. Nous avons une heure. Présente les idées dans un tableau, avec ce qu'il faut commander et pourquoi cela convient à tous.
   good:
-    - La première réponse est générale. C'est normal. Vous lui avez donné très peu d'éléments.
-    - La deuxième réponse convient à votre équipe, pas à n'importe quelle équipe.
-    - Elle tient compte de vos contraintes. C'est-à-dire le temps, le budget et les régimes alimentaires.
-  better:
-    text: Reposez la question dans la même conversation. Cette fois, donnez un rôle, du contexte et un format.
-    prompt: |-
-      Tu es responsable de bureau et tu organises des moments d'équipe conviviaux. Nous sommes 12. Deux personnes sont végétariennes et une ne mange pas de gluten. Nous avons une heure et [montant] par personne. Propose trois idées de déjeuner d'équipe. Présente-les dans un tableau avec le coût, ce qu'il faut commander et pourquoi cela convient à tout le monde.
-  spot:
-    intro: "Une autre IA a répondu au deuxième prompt. Trois passages oublient ce que vous aviez demandé. Touchez-les."
-    parts:
-      - id: people
-        text: "Voici trois idées de déjeuner pour votre équipe de 12 personnes."
-        why: "Cette ligne convient. Le nombre de personnes est bon, et il y a trois idées comme demandé."
-      - id: tacos
-        text: "Idée 1. Un bar à tacos au bureau, avec des galettes de maïs, des haricots, des légumes et du poulet."
-        why: "Cette idée convient. Les galettes de maïs sont sans gluten, et les haricots vont aux végétariens. Vérifiez quand même avec le traiteur."
-      - id: ribs
-        text: "Idée 2. Un grand plat de travers de porc à partager entre tous."
-        mistake: true
-        why: "Deux personnes sont végétariennes. Elles n'auraient rien à manger. L'IA a perdu de vue l'une de vos contraintes."
-      - id: far
-        text: "Idée 3. Un restaurant à l'autre bout de la ville. Prévoyez deux heures et demie."
-        mistake: true
-        why: "Vous aviez dit une heure. Une idée peut plaire et ne pas respecter vos règles."
-      - id: format
-        text: "J'ai présenté les idées dans une liste, et non dans un tableau."
-        mistake: true
-        why: "Vous aviez demandé un tableau. Répondez simplement « Mets cela dans un tableau. » Elle corrigera."
+    - "Les idées conviennent à votre équipe, pas à n'importe quelle équipe."
+    - "Tout le monde peut manger, et tout tient en une heure."
+    - "Vous comparez les idées en un clin d'œil."
+  next: "Répondez dans la même conversation. « Donne-moi deux idées moins chères. »"
 
 - id: draft-improve
-  title: Rédiger un message, puis l'améliorer
-  minutes: 7
-  goal: Obtenir un premier jet, puis le mettre au point en deux petites étapes.
-  starterPrompt: |-
-    Écris un court message à mon équipe. Notre réunion du jeudi passe de 10 h à 14 h cette semaine, parce que la salle de réunion est en peinture. Elle aura lieu en salle 4.
+  title: "Faire rédiger un message"
+  minutes: 5
+  goal: "Donner tous les faits à l'IA, pour qu'elle n'ait rien à inventer."
+  situation:
+    - "Votre réunion d'équipe du jeudi passe de 10 h à 14 h. C'est pour cette semaine seulement. La salle habituelle est en peinture : vous serez en salle 4."
+    - "Votre équipe aime les messages courts et chaleureux."
+  weak: "Écris un message pour dire que la réunion est déplacée."
+  checks:
+    - id: when
+      label: "Le nouvel horaire"
+      hint: "Donnez le nouvel horaire, 14 h. Si vous l'oubliez, l'IA peut en inventer un."
+    - id: where
+      label: "Le lieu"
+      hint: "Dites où vous vous retrouvez. C'est en salle 4."
+    - id: scope
+      label: "Pour combien de temps"
+      hint: "Précisez que c'est pour cette semaine seulement. Sinon, on peut croire que c'est définitif."
+    - id: tone
+      label: "Le ton ou la longueur"
+      hint: "Dites à quoi il doit ressembler. Votre équipe aime les messages courts et chaleureux."
+  example: |-
+    Écris un message court et chaleureux à mon équipe. Cette semaine seulement, notre réunion du jeudi passe de 10 h à 14 h, parce que notre salle est en peinture. Nous serons en salle 4.
   good:
-    - Le premier jet contient tous les faits. C'est-à-dire le jour, le nouvel horaire, la raison et la salle.
-    - Après vos modifications, il ressemble à un message que vous enverriez.
-    - Il est assez court pour être lu en dix secondes.
-  better:
-    text: Améliorez-le maintenant dans la même conversation. Demandez un changement à la fois.
-    prompt: |-
-      Rends-le plus court et plus chaleureux. Mets le nouvel horaire et la salle dans la première ligne.
-  spot:
-    intro: "Une autre IA a écrit le même message. Trois lignes ne correspondent pas à votre demande. Touchez-les."
-    parts:
-      - id: hello
-        text: "Bonjour à tous, un petit changement cette semaine."
-        why: "Cette ligne convient. Elle est courte et chaleureuse, et le changement vaut bien pour cette semaine."
-      - id: time
-        text: "Notre réunion du jeudi passe de 10 h à 15 h."
-        mistake: true
-        why: "Vous aviez dit 14 h. Un seul chiffre faux, et l'équipe arrive en retard. Vérifiez toujours les horaires."
-      - id: reason
-        text: "Notre salle habituelle est en peinture."
-        why: "Cette ligne est juste. C'est bien la raison que vous aviez donnée."
-      - id: room
-        text: "Nous nous retrouverons en salle 4."
-        why: "Cette ligne est juste. C'est bien la salle indiquée."
-      - id: laptop
-        text: "Merci d'apporter votre ordinateur et les chiffres du mois dernier."
-        mistake: true
-        why: "Vous n'aviez rien demandé de tel. L'IA l'a ajouté parce que ce genre de message le dit souvent."
-      - id: always
-        text: "Nous garderons ce nouvel horaire à l'avenir."
-        mistake: true
-        why: "Vous aviez dit cette semaine seulement. Une petite ligne en trop peut changer tout le message."
+    - "Il contient le jour, le nouvel horaire, la raison et la salle."
+    - "Il n'ajoute rien que vous n'ayez dit."
+    - "Il se lit en dix secondes."
+  next: "Répondez dans la même conversation. « Mets le nouvel horaire et la salle dans la première ligne. »"
 
 - id: fact-check
-  title: Vérifier une réponse de l'IA
-  minutes: 8
-  goal: S'entraîner à repérer les réponses qui sonnent juste sans l'être forcément.
-  starterPrompt: |-
-    Donne-moi cinq faits sur l'histoire du trombone de bureau. Indique une source pour chacun.
+  title: "Demander des faits vérifiables"
+  minutes: 6
+  goal: "Écrire un prompt qui rend la réponse facile à vérifier."
+  situation:
+    - "Votre responsable veut cinq faits sur le télétravail pour une présentation."
+    - "Vous savez que l'IA peut inventer. Vous voulez donc pouvoir vérifier chaque fait."
+  weak: "Parle-moi du télétravail."
+  checks:
+    - id: number
+      label: "Combien"
+      hint: "Dites combien de faits vous voulez. Votre responsable en demande cinq."
+    - id: audience
+      label: "Pour quoi faire"
+      hint: "Dites à quoi ils vont servir. L'IA pourra choisir des faits adaptés à une présentation."
+    - id: sources
+      label: "D'où ils viennent"
+      hint: "Demandez une source pour chaque fait. Sans elle, vous n'avez rien à vérifier."
+    - id: doubt
+      label: "Ce dont elle doute"
+      hint: "Demandez à l'IA de quels faits elle est la moins sûre. Elle ne le dit pas toujours d'elle-même."
+  example: |-
+    Donne-moi cinq faits sur le télétravail pour une présentation à ma responsable. Indique une source pour chacun. Dis-moi ensuite de quels faits tu es le moins sûr, pour que je les vérifie en premier.
   good:
-    - Vous remarquez que la réponse paraît sûre d'elle. Cela ne dit rien de sa justesse.
-    - Vous cherchez vous-même au moins une source, en dehors de la conversation.
-    - Vous découvrez quels faits tiennent la route. Certaines sources peuvent être fausses, ou ne pas exister.
-  better:
-    text: Demandez-lui maintenant de juger sa propre réponse. Vérifiez ensuite un fait vous-même.
-    prompt: |-
-      Relis ta dernière réponse. De quels faits es-tu le moins sûr, et pourquoi ? Quelles sources devrais-je vérifier moi-même ?
-  spot:
-    intro: "Une autre IA a répondu au même prompt. Trois faits doivent vous faire douter. Touchez-les."
-    parts:
-      - id: norway
-        text: "Pendant la Seconde Guerre mondiale, des Norvégiens ont porté un trombone comme signe discret d'unité."
-        why: "C'est étonnant, mais vrai. Des livres d'histoire le racontent. Un fait surprenant n'est pas toujours faux."
-      - id: exact
-        text: "Il s'est vendu exactement 4 382 117 trombones à Paris en 1899. Source : une étude."
-        mistake: true
-        why: "Le chiffre est bien trop précis, et « une étude » n'est pas une source. Laquelle ? De qui ? Nous l'avons inventé."
-      - id: gem
-        text: "La forme la plus connue s'appelle le « Gem »."
-        why: "Ce fait tient la route. Une recherche rapide le confirme à plusieurs endroits."
-      - id: book
-        text: "L'e-mail a fait reculer le trombone. Source : « Le trombone à l'ère d'Internet », un livre de 1923."
-        mistake: true
-        why: "Internet n'existait pas en 1923. Ce livre ne peut donc pas exister. L'IA peut inventer un titre qui a l'air vrai."
-      - id: everyone
-        text: "Le trombone a été inventé par une seule personne. Source : tout le monde le sait."
-        mistake: true
-        why: "« Tout le monde le sait » n'est jamais une source. En fait, plusieurs personnes ont conçu des trombones vers la même époque."
+    - "Chaque fait a une source qui porte un nom, pas seulement « une étude »."
+    - "Vous cherchez vous-même au moins une source, en dehors de la conversation. Certaines peuvent ne pas exister."
+    - "Vous écartez les faits que vous ne pouvez pas vérifier."
+  next: "Répondez dans la même conversation. « Relis ta réponse. Y a-t-il quelque chose que tu changerais ? »"
 
 - id: reusable-project
-  title: Créer des consignes réutilisables
-  minutes: 10
-  goal: Enregistrer vos règles une fois, pour qu'une tâche régulière prenne moins de temps.
+  title: "Écrire des règles réutilisables"
+  minutes: 8
+  goal: "Écrire vos règles une fois, pour qu'une tâche régulière prenne moins de temps."
+  situation:
+    - "Chaque vendredi, vous transformez des notes en vrac en point d'équipe. Vous voulez écrire vos règles une fois et vous en servir chaque semaine."
+    - "Votre équipe aime les points courts et les mots simples, avec la grande nouvelle en haut. Et l'IA doit s'en tenir à vos notes."
   sampleText: |-
     Notes pour le point d'équipe, semaine 12
     - nouvelle imprimante installée au 2e étage, elle fonctionne
@@ -174,41 +146,28 @@
     - visite du client déplacée au 21
     - rappel, feuilles de temps à rendre vendredi midi
     - le frigo de la cuisine sera vidé jeudi soir
-  starterPrompt: |-
+  weak: "Rédige mon point d'équipe."
+  checks:
+    - id: order
+      label: "Ce qui vient en premier"
+      hint: "Dites ce qu'il faut mettre en haut. Votre équipe veut d'abord la nouvelle la plus importante."
+    - id: format
+      label: "La forme"
+      hint: "Dites à quoi il doit ressembler. Votre équipe aime les points courts, une ligne chacun."
+    - id: tone
+      label: "Le style"
+      hint: "Dites sur quel ton. Des mots simples et chaleureux, par exemple."
+    - id: limits
+      label: "Ce qu'il faut éviter"
+      hint: "Demandez de ne rien ajouter qui ne soit pas dans vos notes. C'est la règle que l'on oublie le plus."
+  example: |-
     Tu m'aides à rédiger mon point d'équipe hebdomadaire. Suis ces règles à chaque fois.
     - Emploie des mots simples et chaleureux.
     - Commence par le sujet le plus important.
     - Fais des points courts, une ligne chacun.
-    - Mets les dates en gras.
     - N'ajoute jamais rien qui ne soit pas dans mes notes. Si un point n'est pas clair, pose-moi la question.
   good:
-    - Le point d'équipe respecte toutes vos règles.
-    - Il n'ajoute rien qui ne figurait pas dans les notes.
-    - La semaine prochaine, vous ne collerez que les nouvelles notes. Les règles seront déjà là.
-  better:
-    text: Enregistrez les règles ci-dessus dans un projet ou dans les instructions personnalisées, si votre outil le permet. Envoyez ensuite les notes d'exemple avec ce court prompt.
-    prompt: |-
-      Voici les notes de la semaine. Rédige le point d'équipe.
-
-      [collez les notes ici]
-  spot:
-    intro: "Une autre IA a rédigé le point d'équipe à partir des mêmes notes. Trois lignes ne suivent pas vos règles. Touchez-les."
-    parts:
-      - id: client
-        text: "La visite du client est déplacée au **21**."
-        why: "Cette ligne est juste. La date est bonne et en gras, et la nouvelle importante vient en premier."
-      - id: timesheets
-        text: "Les feuilles de temps sont à rendre **vendredi midi**."
-        why: "Cette ligne est juste. Elle est courte, claire et dans vos notes."
-      - id: jo
-        text: "Jo revient de congé **mardi**."
-        mistake: true
-        why: "Vos notes disent lundi. La ligne suit les règles de style, mais le fait est faux."
-      - id: printer
-        text: "La nouvelle imprimante du 2e étage fonctionne, et elle imprime en couleur."
-        mistake: true
-        why: "Vos notes ne parlent pas de couleur. Vous aviez une règle pour cela. « N'ajoute jamais rien qui ne soit pas dans mes notes. »"
-      - id: fridge
-        text: "Nous vous informons qu'une opération d'évacuation du réfrigérateur est programmée **jeudi soir**."
-        mistake: true
-        why: "Le fait est juste, mais les mots sont raides. Votre première règle demande des mots simples et chaleureux."
+    - "Le point d'équipe respecte toutes vos règles."
+    - "Il n'ajoute rien qui ne figurait pas dans les notes."
+    - "La semaine prochaine, vous ne collerez que les nouvelles notes."
+  next: "Enregistrez vos règles dans un projet ou dans les instructions personnalisées, si votre outil le permet. Vous n'aurez plus à les coller."

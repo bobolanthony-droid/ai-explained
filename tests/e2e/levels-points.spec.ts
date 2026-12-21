@@ -42,6 +42,7 @@ test('levels open one after the other, and can be opened early', async ({ page }
 test('in a lesson, "Try it" comes after the takeaways and the quick check', async ({ page }) => {
   await returningUser(page);
   await page.goto('/learn/not-late');
+  await expect(page.getByRole('button', { name: 'Finish the lesson' })).toBeVisible(); // the lesson has loaded
   const titles = await page.getByRole('heading', { level: 2 }).allTextContents();
   const at = (title: string) => titles.indexOf(title);
   expect(at('Key takeaways')).toBeGreaterThan(-1);
@@ -49,22 +50,38 @@ test('in a lesson, "Try it" comes after the takeaways and the quick check', asyn
   expect(at('Try it')).toBeGreaterThan(at('Quick check'));
 });
 
-test('the exercise corrects each tap, in French, and awards points', async ({ page }) => {
+test('the user writes a prompt, gets hints, improves it and earns points, in French', async ({ page }) => {
   await returningUser(page, {}, 'fr');
-  await page.goto('/practice/summarise-email');
-  // A line that is right: a kind explanation, nothing lost.
-  await page.getByRole('button', { name: /20 places/ }).click();
-  await expect(page.getByText("Pas d’erreur ici")).toBeVisible();
-  // The first find after a wrong tap is worth 5, then 10 each.
-  await page.getByRole('button', { name: /lundi 7/ }).click();
-  await expect(page.getByText('+5 points')).toBeVisible();
-  await page.getByRole('button', { name: /déjeuner est offert/ }).click();
-  await expect(page.getByText('Erreurs trouvées : 2 sur 3')).toBeVisible();
-  await page.getByRole('button', { name: /16 h le jeudi 10/ }).click();
-  await expect(page.getByText(/Vous avez trouvé toutes les erreurs/)).toBeVisible();
+  await page.goto('/practice/draft-improve');
+  const box = page.getByLabel('Votre prompt', { exact: true });
+  const check = page.getByRole('button', { name: 'Vérifier mon prompt' });
+
+  await check.click();
+  await expect(page.getByRole('alert')).toContainText('Écrivez d’abord quelques mots');
+  await expect(page.getByText('Voir un exemple de prompt')).toHaveCount(0); // write first
+
+  await box.fill('Écris un message court : la réunion de jeudi passe à 14 h.');
+  await check.click();
+  await expect(page.getByText('Ingrédients trouvés : 2 sur 4')).toBeVisible();
+  await expect(page.getByText('C’est en salle 4.')).toBeVisible(); // a hint
+  await expect(page.getByText('Voir un exemple de prompt')).toBeVisible();
+
+  // The draft is still there after leaving the page.
+  await page.reload();
+  await expect(box).toHaveValue(/passe à 14 h/);
+
+  await box.fill('Écris un message court : la réunion de jeudi passe à 14 h, en salle 4.');
+  await check.click();
+  // The app cannot find the last one; the user overrules it.
+  await page.getByRole('button', { name: /C’est déjà dedans/ }).click();
+  await expect(page.getByText(/Votre prompt contient tout ce qu’il faut/)).toBeVisible();
+  await page.getByRole('button', { name: 'Enregistrer dans Mes prompts' }).click();
+  await expect(page.getByRole('button', { name: 'Enregistré dans Mes prompts' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Moi', exact: true }).click();
-  await expect(page.getByText('45 points', { exact: true })).toBeVisible(); // 5 + 10 + 10 + 20
+  await expect(page.getByText('50 points', { exact: true })).toBeVisible(); // 10 + 10 + 5 + 5 + 20
+  await page.goto('/prompts/mine');
+  await expect(page.getByRole('heading', { name: 'Faire rédiger un message' })).toBeVisible();
 });
 
 test('the other tabs remind you of the lessons left, in the new tab order', async ({ page }) => {

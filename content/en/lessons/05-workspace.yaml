@@ -50,7 +50,7 @@ example:
 
 tryIt:
   - "Open your AI tool's settings and look for custom instructions. Write three short lines about your job and how you like answers."
-  - "Then ask it something and see the difference. The Practice tab has an exercise that walks you through a full project."
+  - "Then ask it something and see the difference. The Practice tab has an exercise to help you write rules you can reuse."
 
 takeaways:
   - "Custom instructions are your standing rules for every chat."

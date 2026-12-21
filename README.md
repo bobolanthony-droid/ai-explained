@@ -76,11 +76,11 @@ dev server reloads. `npm run check` tells you if anything is broken.
 - **Link to a term from any text:** write `[[term-id]]` to show the term name, or
   `[[term-id|words to show]]`. Readers tap it to see the definition in a bottom sheet.
 - **Rename a glossary category:** `glossary.categories` in each `ui.json`. Their order is in `content/shared/glossary.yaml`.
-- **Add an exercise:** add its `id` and `lesson` to `content/shared/practice.yaml`, then write it in each
-  language's `exercises.yaml` (`title`, `minutes`, `goal`, optional `sampleText`, `starterPrompt`, `good`,
-  `better` with its own `prompt`, and `spot`). The lesson named there links to it from "Try it".
-  `spot` is a made-up AI answer cut into `parts`; mark the wrong ones with `mistake: true` and explain every
-  part in `why`. In `practice.yaml`, `spotPrompt` says which prompt that answer replies to.
+- **Add an exercise:** add it to `content/shared/practice.yaml` with its `lesson` and its `checks` (the words that
+  show each ingredient is in the prompt, English and French together), then write it in each language's
+  `exercises.yaml`: `situation`, `weak`, `checks` (a `label` and a `hint` each), `example`, `good`, `next`, and an
+  optional `sampleText`. The build fails if the example prompt does not pass its own checks. The checker
+  (`src/content/promptCheck.ts`) only looks for words, on the device; the user can overrule it.
 - **Bold key words** in lesson text: write `**words**`. A section can also have `points`, shown as a numbered list.
 - **Prompt Toolkit content** is in `content/<lang>/toolkit/`:
   - `templates.yaml`: `id`, `title`, `use`, `prompt`. Each prompt needs at least one `[placeholder]`.

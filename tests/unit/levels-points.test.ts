@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadLocale, loadShared } from '../../scripts/content-lib';
 import { frenchTypography } from '../../src/content/typography';
+import { promptHas } from '../../src/content/promptCheck';
 import { parseRichText, plainText } from '../../src/content/richtext';
 import { LocaleContentSchema, SharedSchema } from '../../src/content/schema';
 import { crossCheck } from '../../src/content/validate';
@@ -13,7 +14,7 @@ import {
   openLevelCount,
   quizKey,
   rankFor,
-  spotKey,
+  writeKey,
   stepAfter,
   totalPoints,
 } from '../../src/store/progressLogic';
@@ -62,7 +63,7 @@ describe('points', () => {
       ...start,
       completed: { a: 'x' },
       exercises: { ex: 'x' },
-      answers: { [quizKey('a', 0)]: 'first', [quizKey('b', 0)]: 'retry', [spotKey('ex', 'p')]: 'missed' } as const,
+      answers: { [quizKey('a', 0)]: 'first', [quizKey('b', 0)]: 'retry', [writeKey('ex', 'p')]: 'missed' } as const,
     };
     expect(totalPoints(p)).toBe(20 + 20 + 10 + 5);
     expect(lessonPoints(p, 'a')).toBe(30);
@@ -75,9 +76,9 @@ describe('points', () => {
   it('the top rank can be reached even with a wrong try on every question', () => {
     const en = LocaleContentSchema.parse(loadLocale('en'));
     const questions = en.lessons.reduce((n, l) => n + l.quickCheck!.length, 0);
-    const mistakes = en.exercises.reduce((n, e) => n + e.spot.parts.filter((p) => p.mistake).length, 0);
+    const checks = en.exercises.reduce((n, e) => n + e.checks.length, 0);
     const worst =
-      en.lessons.length * POINTS.lesson + en.exercises.length * POINTS.exercise + (questions + mistakes) * POINTS.retry;
+      en.lessons.length * POINTS.lesson + en.exercises.length * POINTS.exercise + (questions + checks) * POINTS.retry;
     expect(worst).toBeGreaterThanOrEqual(RANKS[RANKS.length - 1].from);
   });
 });
@@ -105,10 +106,30 @@ describe('bold key words', () => {
   });
 });
 
-describe('spot the mistakes', () => {
-  it('has the same mistakes in both languages', () => {
-    const wrong = (code: string) =>
-      LocaleContentSchema.parse(loadLocale(code)).exercises.map((e) => [e.id, e.spot.parts.map((p) => [p.id, !!p.mistake])]);
-    expect(wrong('fr')).toEqual(wrong('en'));
+describe('prompt checker', () => {
+  const shared = SharedSchema.parse(loadShared());
+  const missing = (exercise: string, prompt: string) =>
+    shared.practice.exercises
+      .find((e) => e.id === exercise)!
+      .checks.filter((c) => !promptHas(prompt, c.match))
+      .map((c) => c.id);
+
+  it('ignores case, accents, curly apostrophes and special spaces', () => {
+    expect(promptHas('RÉSUME ceci', ['resum'])).toBe(true);
+    expect(promptHas('N’ajoute rien', ["n'ajoute"])).toBe(true);
+    expect(promptHas('à 14\u202fh', ['14 ?h'])).toBe(true);
+    expect(promptHas('Unlisted', ['list'])).toBe(false); // only the start of a word
+  });
+  it('accepts everyday wording, in both languages', () => {
+    expect(missing('summarise-email', 'Tu peux synthétiser ce mail en 5 lignes pour ma collègue ? Elle veut les échéances.')).toEqual([]);
+    expect(missing('summarise-email', 'sum up this email in 50 words for a colleague, with the deadlines')).toEqual([]);
+    expect(missing('better-question', "Agis comme un traiteur. On est douze, dont 2 végétariens et 1 sans gluten, on a 1h. Fais une liste.")).toEqual([]);
+    expect(missing('draft-improve', 'Tell the team, in a warm tone: Thursday meeting is at 2 pm in room 4, just this week')).toEqual([]);
+    expect(missing('fact-check', "5 faits sur le télétravail pour ma réunion, avec les liens. Dis-moi si tu n'es pas sûr.")).toEqual([]);
+    expect(missing('reusable-project', 'Each week: big priorities at the top, bullets, no jargon, use only my notes')).toEqual([]);
+  });
+  it('says what is missing', () => {
+    expect(missing('draft-improve', 'Écris un message court : la réunion passe à 14 h')).toEqual(['where', 'scope']);
+    expect(missing('fact-check', 'Donne-moi des faits sur le télétravail')).toEqual(['number', 'audience', 'sources', 'doubt']);
   });
 });

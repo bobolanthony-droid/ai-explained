@@ -90,11 +90,13 @@ test.describe('learning flow', () => {
     await page.goto('/prompts/mine');
     await expect(page.getByRole('heading', { name: 'Summarise a document' })).toBeVisible();
 
-    // Practice: the safety reminder is there, and the prompt can be copied in French.
+    // Practice: write a prompt, look at the example; the prompt can be copied in French.
     await page.goto('/practice');
-    await expect(page.getByText('Before you paste anything')).toBeVisible();
-    await page.getByRole('link', { name: /Summarise a long email/ }).click();
-    await page.getByRole('button', { name: 'Copy in Français' }).nth(1).click();
+    await page.getByRole('link', { name: /Ask for a useful summary/ }).click();
+    await page.getByLabel('Your prompt', { exact: true }).fill('Summarise this email');
+    await page.getByRole('button', { name: 'Check my prompt' }).click();
+    await page.getByText('See an example prompt').click();
+    await page.getByRole('button', { name: 'Copy in Français' }).first().click();
     expect(await clipboard()).toContain('Résume l’e-mail ci-dessous');
   });
 });

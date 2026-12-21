@@ -18,9 +18,11 @@ export type PromptsState = {
   favourites: string[];
   /** What is typed in the Prompt builder, kept so it survives leaving the page. */
   draft: Partial<Record<RecipeId, string>>;
+  /** exerciseId -> the prompt being written, kept while the user visits their AI tool. */
+  practice: Record<string, string>;
 };
 
-export const EMPTY_PROMPTS: PromptsState = { mine: [], favourites: [], draft: {} };
+export const EMPTY_PROMPTS: PromptsState = { mine: [], favourites: [], draft: {}, practice: {} };
 
 export type FavouriteKind = 'template' | 'tip' | 'gallery';
 export const favouriteKey = (kind: FavouriteKind, id: string) => `${kind}:${id}`;

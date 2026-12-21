@@ -13,8 +13,8 @@ Formula: Flesch Reading Ease. Target: 70 or more. Higher is easier.
 | not-late | 92.7 | 648 | 6.8 | 0 |
 | how-chatbots-think | 93.8 | 745 | 7.5 | 0 |
 | good-prompt | 95.4 | 756 | 6.6 | 0 |
-| everyday-wins | 93.9 | 636 | 6.8 | 0 |
-| workspace | 88.9 | 622 | 7.5 | 0 |
+| everyday-wins | 93.6 | 636 | 6.8 | 0 |
+| workspace | 89.1 | 623 | 7.5 | 0 |
 | agents | 92.9 | 691 | 7.4 | 0 |
 | safety | 85.7 | 730 | 7.3 | 0 |
 | keeping-up | 96.9 | 709 | 7.7 | 0 |
@@ -33,7 +33,7 @@ Formula: Flesch Reading Ease. Target: 70 or more. Higher is easier.
 | toolkit: tips | 93.9 | 6.6 |
 | toolkit: gallery notes | 87.8 | 10.4 |
 | toolkit: template notes | 89.1 | 8.9 |
-| exercises | 97.0 | 7.0 |
+| exercises | 97.0 | 8.1 |
 
 ### Sentence length
 
@@ -59,8 +59,8 @@ Formula: Kandel-Moles (French Flesch). Target: 70 or more. Higher is easier.
 | not-late | 97.9 | 769 | 8.1 | 0 |
 | how-chatbots-think | 96.4 | 813 | 8.1 | 0 |
 | good-prompt | 95.8 | 809 | 7.1 | 0 |
-| everyday-wins | 94.0 | 702 | 7.5 | 0 |
-| workspace | 88.6 | 690 | 8.3 | 0 |
+| everyday-wins | 93.8 | 702 | 7.5 | 0 |
+| workspace | 88.4 | 689 | 8.3 | 0 |
 | agents | 93.9 | 762 | 8.1 | 0 |
 | safety | 92.7 | 869 | 8.7 | 0 |
 | keeping-up | 94.4 | 795 | 8.6 | 0 |
@@ -79,7 +79,7 @@ Formula: Kandel-Moles (French Flesch). Target: 70 or more. Higher is easier.
 | toolkit: tips | 94.6 | 7.0 |
 | toolkit: gallery notes | 91.0 | 11.3 |
 | toolkit: template notes | 95.5 | 9.4 |
-| exercises | 100.2 | 7.6 |
+| exercises | 99.8 | 8.7 |
 
 ### Sentence length
 

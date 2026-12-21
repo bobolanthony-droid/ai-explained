@@ -27,7 +27,7 @@ export type Progress = {
   exercises: Record<string, string>;
   /** Ticked steps of the 30-day plan ("week-1"...). */
   plan: string[];
-  /** Answers to questions, keyed by quizKey() / spotKey(). Points come from these. */
+  /** Answers to questions, keyed by quizKey() / writeKey(). Points come from these. */
   answers: Record<string, Answer>;
   /** Levels (module ids) the user chose to open early. */
   unlocked: string[];
@@ -133,7 +133,8 @@ export function stepAfter(levels: Level[], lessonId: string, p: Pick<Progress, '
 // ---------- Points and ranks ----------
 
 export const quizKey = (lessonId: string, question: number) => `quiz:${lessonId}:${question}`;
-export const spotKey = (exerciseId: string, partId: string) => `spot:${exerciseId}:${partId}`;
+/** An ingredient the app found in the prompt written for an exercise. */
+export const writeKey = (exerciseId: string, checkId: string) => `write:${exerciseId}:${checkId}`;
 
 /** Points are worked out from saved progress, never stored, and can only go up. */
 export const POINTS = { lesson: 20, exercise: 20, first: 10, retry: 5, missed: 0 } as const;

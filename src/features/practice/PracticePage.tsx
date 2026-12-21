@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Page } from '@/components/Page';
 import { CheckIcon, ChevronIcon } from '@/components/icons';
 import { useProgress } from '@/store/progress';
-import { SafetyNote } from './SafetyNote';
 import { useExercises } from './useExercises';
 
 /** The list of hands-on exercises. */
@@ -14,7 +13,6 @@ export function PracticePage() {
   return (
     <Page title={t('practice.title')}>
       <p className="text-ink-soft mt-2 text-lg">{t('practice.intro')}</p>
-      <SafetyNote />
       <ul className="mt-5 space-y-3">
         {exercises.map((ex) => (
           <li key={ex.id}>
